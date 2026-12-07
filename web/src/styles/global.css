@@ -1,0 +1,130 @@
+/* =============================================================================
+ * 全局基础样式 · 复合面料生产管理系统
+ * 依赖 design-tokens.css（必须先引入）
+ * 约定：业务组件只使用 --xl-* 语义令牌，禁止出现裸色值
+ * ============================================================================= */
+
+* { box-sizing: border-box; }
+
+html, body, #app {
+  height: 100%;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: var(--xl-font-family);
+  font-size: var(--xl-font-size-base);
+  line-height: var(--xl-line-height-base);
+  color: var(--xl-color-text-primary);
+  background: var(--xl-color-bg-page);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+a { color: var(--xl-color-primary-500); text-decoration: none; }
+a:hover { color: var(--xl-color-primary-600); }
+
+/* 滚动条 */
+::-webkit-scrollbar { width: 8px; height: 8px; }
+::-webkit-scrollbar-thumb {
+  background: var(--xl-slate-300);
+  border-radius: var(--xl-radius-full);
+}
+::-webkit-scrollbar-thumb:hover { background: var(--xl-slate-400); }
+::-webkit-scrollbar-track { background: transparent; }
+
+/* ---------- 通用数字/损耗工具类扩展 ---------- */
+.xl-num { font-family: var(--xl-font-mono); font-variant-numeric: tabular-nums; text-align: right; }
+.xl-mono { font-family: var(--xl-font-mono); font-variant-numeric: tabular-nums; }
+
+/* 损耗分档：文字色 + 徽标底色，全站统一口径 */
+.xl-loss-good { color: var(--xl-loss-good); }
+.xl-loss-warn { color: var(--xl-loss-warn); }
+.xl-loss-bad  { color: var(--xl-loss-bad); }
+
+.xl-loss-badge {
+  display: inline-block;
+  min-width: 64px;
+  padding: 1px 8px;
+  border-radius: var(--xl-radius-full);
+  font-family: var(--xl-font-mono);
+  font-variant-numeric: tabular-nums;
+  font-size: var(--xl-font-size-xs);
+  font-weight: var(--xl-font-weight-medium);
+  text-align: right;
+}
+.xl-loss-badge.is-good { color: var(--xl-loss-good); background: var(--xl-loss-good-bg); }
+.xl-loss-badge.is-warn { color: var(--xl-loss-warn); background: var(--xl-loss-warn-bg); }
+.xl-loss-badge.is-bad  { color: var(--xl-loss-bad);  background: var(--xl-loss-bad-bg); }
+.xl-loss-badge.is-none { color: var(--xl-color-text-secondary); background: var(--xl-color-bg-hover); }
+
+/* 只读字段（如"投入重量"）：无边框，文字次级 */
+.xl-readonly-value {
+  display: inline-flex;
+  align-items: center;
+  height: var(--xl-input-height);
+  color: var(--xl-color-text-secondary);
+  font-family: var(--xl-font-mono);
+  font-variant-numeric: tabular-nums;
+}
+
+/* ---------- 页面容器 ---------- */
+.xl-page {
+  padding: var(--xl-space-6);
+  display: flex;
+  flex-direction: column;
+  gap: var(--xl-space-4);
+  min-height: 100%;
+}
+.xl-page__header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: var(--xl-space-4);
+  flex-wrap: wrap;
+}
+.xl-page__title {
+  margin: 0;
+  font-size: var(--xl-font-size-xl);
+  font-weight: var(--xl-font-weight-semibold);
+  line-height: var(--xl-line-height-tight);
+}
+.xl-page__subtitle {
+  margin: var(--xl-space-1) 0 0;
+  color: var(--xl-color-text-secondary);
+  font-size: var(--xl-font-size-sm);
+}
+.xl-page__actions { display: flex; gap: var(--xl-space-2); flex-wrap: wrap; }
+
+/* 卡片 */
+.xl-card {
+  background: var(--xl-color-bg-container);
+  border: 1px solid var(--xl-color-border);
+  border-radius: var(--xl-card-radius);
+  box-shadow: var(--xl-card-shadow);
+  padding: var(--xl-card-padding);
+}
+.xl-card--flush { padding: 0; }
+
+/* 栅格辅助 */
+.xl-grid { display: grid; gap: var(--xl-space-4); }
+.xl-grid--stats { grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); }
+.xl-grid--2 { grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); }
+
+/* 过渡（状态动效 150ms 基准） */
+.xl-fade-enter-active,
+.xl-fade-leave-active { transition: opacity var(--xl-duration-fast) var(--xl-easing-standard); }
+.xl-fade-enter-from,
+.xl-fade-leave-to { opacity: 0; }
+
+/* Element Plus 细节对齐 */
+.el-table .cell { word-break: break-word; }
+.el-card { border-radius: var(--xl-card-radius); }
+.el-button { font-weight: var(--xl-font-weight-medium); }
+
+/* 打印：隐藏导航与操作区 */
+@media print {
+  .xl-no-print { display: none !important; }
+  body { background: #fff; }
+}
