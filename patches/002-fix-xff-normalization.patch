@@ -1,0 +1,24 @@
+diff --git a/server/src/app.js b/server/src/app.js
+index 7c034fe..50a6f96 100644
+--- a/server/src/app.js
++++ b/server/src/app.js
+@@ -36,6 +36,19 @@ export function createApp() {
+   app.set('trust proxy', 1);
+   app.disable('x-powered-by');
+ 
++  // 0. 归一化 X-Forwarded-For：IIS/ARR 对 IPv6 会带上端口（如 [::1]:52640），
++  //    会导致 express-rate-limit 报 ERR_ERL_INVALID_IP_ADDRESS 且限流键失真。
++  app.use((req, _res, next) => {
++    const xff = req.headers['x-forwarded-for'];
++    if (typeof xff === 'string' && xff) {
++      req.headers['x-forwarded-for'] = xff
++        .split(',')
++        .map((s) => s.trim().replace(/^\[([^\]]+)\]:\d+$/, '$1').replace(/^(\d+\.\d+\.\d+\.\d+):\d+$/, '$1'))
++        .join(', ');
++    }
++    next();
++  });
++
+   // 1. 请求上下文（requestId + 访问日志）
+   app.use(requestContext);
+ 
