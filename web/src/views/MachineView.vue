@@ -91,7 +91,7 @@ import { Plus } from '@element-plus/icons-vue';
 import {
   XxlPanel, XxlButton, XxlDataTable, XxlTag, XxlModal, XxlFormItem, XxlInput, XxlNumber,
 } from '@/components/index.js';
-import { machineApi } from '@/api/machine.js';
+import { machineApi } from '@composite-fabric/api';
 import { fmtWeight, fmtMoney } from '@/utils/format.js';
 import { useAuthStore } from '@/stores/auth.js';
 

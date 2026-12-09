@@ -154,7 +154,7 @@ import {
   XxlPanel, XxlButton, XxlSearchBar, XxlDataTable, XxlTag, XxlModal,
   XxlFormItem, XxlInput, XxlSelect, XxlUpload, XxlDivider,
 } from '@/components/index.js';
-import { colorCodeApi } from '@/api/colorCode.js';
+import { colorCodeApi } from '@composite-fabric/api';
 import { parseColorCardFile, parseDelimitedText, buildTemplateBlob } from '@/utils/colorCardParser.js';
 import { useAuthStore } from '@/stores/auth.js';
 

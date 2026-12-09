@@ -107,9 +107,9 @@ import {
   XxlPanel, XxlButton, XxlSearchBar, XxlDataTable, XxlTag, XxlModal,
   XxlStatCard, XxlDescriptions, XxlDivider, GreyBatchForm,
 } from '@/components/index.js';
-import { greyBatchApi } from '@/api/greyBatch.js';
-import { supplierApi } from '@/api/supplier.js';
-import { machineApi } from '@/api/machine.js';
+import { greyBatchApi } from '@composite-fabric/api';
+import { supplierApi } from '@composite-fabric/api';
+import { machineApi } from '@composite-fabric/api';
 import { statusTagType } from '@/utils/format.js';
 import { useAuthStore } from '@/stores/auth.js';
 

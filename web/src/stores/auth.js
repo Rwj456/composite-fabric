@@ -5,8 +5,8 @@
  */
 import { defineStore } from 'pinia';
 import { ref, computed } from 'vue';
-import { authApi } from '@/api/auth.js';
-import { tokenStore, setUnauthorizedHandler } from '@/api/http.js';
+import { authApi } from '@composite-fabric/api';
+import { tokenStore, setUnauthorizedHandler } from '@composite-fabric/api/http';
 
 export const useAuthStore = defineStore('auth', () => {
   const user = ref(null);
@@ -31,33 +31,44 @@ export const useAuthStore = defineStore('auth', () => {
     }
   }
 
-  /** 会话恢复：Cookie 里的刷新令牌 → 新访问令牌 + 用户信息 */
+  /** 会话恢复：Cookie 里的刷新令牌 → 新访问令牌 + 用户信息（并发去重） */
+  let restorePromise = null;
   async function restore() {
+    if (restorePromise) return restorePromise;
+    restorePromise = (async () => {
+      try {
+        const data = await authApi.refresh();
+        tokenStore.set(data.accessToken);
+        user.value = data.user || (await authApi.me());
+      } catch {
+        user.value = null;
+        tokenStore.clear();
+      } finally {
+        ready.value = true;
+      }
+    })();
+    return restorePromise;
+  }
+
+  /** 退出：服务端吊销失败不阻断本地清理（finally 保证状态一致） */
+  async function logout() {
     try {
-      const data = await authApi.refresh();
-      tokenStore.set(data.accessToken);
-      user.value = data.user || (await authApi.me());
+      await authApi.logout();
     } catch {
+      // 网络失败时忽略：本地会话仍须清除，避免卡死在已登录态
+    } finally {
       user.value = null;
       tokenStore.clear();
-    } finally {
-      ready.value = true;
+      restorePromise = null; // 下次登录后可重新恢复会话
     }
   }
 
-  async function logout() {
-    await authApi.logout();
-    user.value = null;
-  }
-
-  /** 强制清理（401 无法刷新时由 http 层回调触发） */
+  /** 强制清理（401 无法刷新时由 http 层回调触发；跳转由 main.js 注册的处理者负责） */
   function clearSession() {
     tokenStore.clear();
     user.value = null;
+    restorePromise = null;
   }
-
-  // 注册全局未授权处理
-  setUnauthorizedHandler(() => { clearSession(); });
 
   return { user, ready, loading, isLoggedIn, role, canWrite, isAdmin, login, restore, logout, clearSession };
 });

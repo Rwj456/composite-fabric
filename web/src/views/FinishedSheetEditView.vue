@@ -335,8 +335,8 @@ import {
   XxlButton, XxlStatCard, XxlPanel, XxlModal, XxlInput, XxlSelect, XxlTag,
   XxlFormItem, XxlDatePicker, XxlNumber,
 } from '@/components/index.js';
-import { finishedSheetApi } from '@/api/finishedSheet.js';
-import { customerApi } from '@/api/customer.js';
+import { finishedSheetApi } from '@composite-fabric/api';
+import { customerApi } from '@composite-fabric/api';
 import { checkSection, checkGlobal } from '@/utils/finishedSheetCheck.js';
 import { parsePaste, importFinishedXlsx, exportFinishedXlsx } from '@/utils/finishedSheetXlsx.js';
 

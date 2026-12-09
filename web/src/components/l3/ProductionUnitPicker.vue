@@ -13,7 +13,7 @@
 <script setup>
 import { ref, computed, watch, onMounted } from 'vue';
 import XxlSelect from '../l1/XxlSelect.vue';
-import { customerColorApi } from '@/api/customerColor.js';
+import { customerColorApi } from '@composite-fabric/api';
 
 /**
  * ProductionUnitPicker · L3 生产单元选择器

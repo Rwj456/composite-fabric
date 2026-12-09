@@ -58,9 +58,9 @@ import { Refresh } from '@element-plus/icons-vue';
 import {
   XxlPanel, XxlButton, XxlSearchBar, XxlStatCard, XxlDataTable, XxlNumCell, XxlTag,
 } from '@/components/index.js';
-import { reportApi } from '@/api/dashboard.js';
-import { customerApi } from '@/api/customer.js';
-import { colorCodeApi } from '@/api/colorCode.js';
+import { reportApi } from '@composite-fabric/api';
+import { customerApi } from '@composite-fabric/api';
+import { colorCodeApi } from '@composite-fabric/api';
 import { fmtWeight, fmtMoney, fmtPercent } from '@/utils/format.js';
 
 const loading = ref(false);

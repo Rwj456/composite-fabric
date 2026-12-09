@@ -1,0 +1,193 @@
+/* =============================================================================
+ * 复合面料 H5 移动端 · 全局样式（Vant 主题对齐）
+ * ============================================================================= */
+
+:root {
+  /* Vant 主题变量对齐设计色 */
+  --van-primary-color: #1677ff;
+  --van-success-color: #52c41a;
+  --van-warning-color: #faad14;
+  --van-danger-color: #ff4d4f;
+  --van-border-color: #eee;
+  --van-background: #f7f8fa;
+  --van-background-2: #fff;
+  --van-text-color: #333;
+  --van-text-color-2: #666;
+  --van-text-color-3: #999;
+
+  /* 项目语义变量（沿用 --m-* 前缀，避免与 Vant 内部冲突） */
+  --m-text: #333;
+  --m-text-secondary: #666;
+  --m-text-tertiary: #999;
+  --m-border: #eee;
+  --m-bg: #f7f8fa;
+  --m-white: #fff;
+
+  /* 损耗分档 */
+  --loss-good: #52c41a;
+  --loss-warn: #faad14;
+  --loss-bad: #ff4d4f;
+  --loss-good-bg: #f6ffed;
+  --loss-warn-bg: #fffbe6;
+  --loss-bad-bg: #fff2f0;
+
+  /* 间距 */
+  --sp-1: 4px;
+  --sp-2: 8px;
+  --sp-3: 12px;
+  --sp-4: 16px;
+  --sp-5: 20px;
+  --sp-6: 24px;
+  --sp-8: 32px;
+
+  /* 圆角 */
+  --radius-sm: 4px;
+  --radius-md: 8px;
+  --radius-lg: 12px;
+
+  /* 字号 */
+  --fs-xs: 12px;
+  --fs-sm: 13px;
+  --fs-base: 14px;
+  --fs-lg: 16px;
+  --fs-xl: 18px;
+  --fs-2xl: 22px;
+  --fs-3xl: 28px;
+
+  --font-mono: "SF Mono", "JetBrains Mono", "Roboto Mono", ui-monospace, monospace;
+}
+
+* { box-sizing: border-box; }
+
+html, body, #app {
+  height: 100%;
+  margin: 0;
+  padding: 0;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+body {
+  font-family: -apple-system, BlinkMacSystemFont, "PingFang SC",
+    "Microsoft YaHei", "Helvetica Neue", Arial, sans-serif;
+  font-size: var(--fs-base);
+  line-height: 1.5;
+  color: var(--m-text);
+  background: var(--m-bg);
+}
+
+a { color: var(--van-primary-color); text-decoration: none; }
+
+/* ---------- 通用工具类 ---------- */
+.m-num {
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+  text-align: right;
+}
+
+.m-loss-good { color: var(--loss-good); }
+.m-loss-warn { color: var(--loss-warn); }
+.m-loss-bad  { color: var(--loss-bad); }
+
+.m-loss-badge {
+  display: inline-block;
+  min-width: 56px;
+  padding: 2px 8px;
+  border-radius: 999px;
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+  font-size: var(--fs-xs);
+  font-weight: 500;
+  text-align: right;
+}
+.m-loss-badge.is-good { color: var(--loss-good); background: var(--loss-good-bg); }
+.m-loss-badge.is-warn { color: var(--loss-warn); background: var(--loss-warn-bg); }
+.m-loss-badge.is-bad  { color: var(--loss-bad);  background: var(--loss-bad-bg); }
+.m-loss-badge.is-none { color: var(--m-text-tertiary); background: #f5f5f5; }
+
+/* ---------- 页面容器 ---------- */
+.m-page {
+  padding: var(--sp-4);
+  padding-bottom: calc(50px + var(--sp-4)); /* 留出 Vant Tabbar 高度 */
+  min-height: 100vh;
+}
+
+.m-page-header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  margin-bottom: var(--sp-4);
+}
+
+.m-page-title {
+  margin: 0;
+  font-size: var(--fs-2xl);
+  font-weight: 600;
+}
+
+.m-page-subtitle {
+  margin: var(--sp-1) 0 0;
+  color: var(--m-text-secondary);
+  font-size: var(--fs-sm);
+}
+
+/* ---------- 卡片 ---------- */
+.m-card {
+  background: var(--m-white);
+  border-radius: var(--radius-lg);
+  padding: var(--sp-4);
+  margin-bottom: var(--sp-3);
+}
+
+.m-card--flush { padding: 0; }
+
+.m-card__title {
+  font-size: var(--fs-lg);
+  font-weight: 600;
+  margin-bottom: var(--sp-3);
+}
+
+/* ---------- 列表项 ---------- */
+.m-list-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: var(--sp-3) var(--sp-4);
+  background: var(--m-white);
+  border-bottom: 1px solid var(--m-border);
+}
+
+.m-list-item:last-child { border-bottom: none; }
+
+/* ---------- 空状态 ---------- */
+.m-empty {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: var(--sp-8) var(--sp-4);
+  color: var(--m-text-tertiary);
+  font-size: var(--fs-sm);
+}
+
+/* ---------- 分页加载 ---------- */
+.m-load-more {
+  display: flex;
+  justify-content: center;
+  padding: var(--sp-4) 0;
+  color: var(--m-text-tertiary);
+  font-size: var(--fs-sm);
+}
+
+/* ---------- 防 iOS 橡皮筋 ---------- */
+body {
+  overscroll-behavior-y: none;
+}
+
+/* ---------- Vant 细节对齐 ---------- */
+.van-nav-bar {
+  background: var(--m-white);
+}
+.van-nav-bar__title {
+  font-weight: 600;
+}

@@ -129,10 +129,10 @@ import {
   XxlPanel, XxlButton, XxlSearchBar, XxlDataTable, XxlTag, XxlModal, XxlFormItem, XxlSelect,
   TiedyePanel,
 } from '@/components/index.js';
-import { tiedyeOrderApi } from '@/api/tiedyeOrder.js';
-import { allocationApi } from '@/api/allocation.js';
-import { supplierApi } from '@/api/supplier.js';
-import { customerApi } from '@/api/customer.js';
+import { tiedyeOrderApi } from '@composite-fabric/api';
+import { allocationApi } from '@composite-fabric/api';
+import { supplierApi } from '@composite-fabric/api';
+import { customerApi } from '@composite-fabric/api';
 import { statusTagType } from '@/utils/format.js';
 import { useAuthStore } from '@/stores/auth.js';
 

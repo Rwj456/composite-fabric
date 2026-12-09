@@ -1,6 +1,6 @@
 /**
  * 路由表。
- * meta.title 用于面包屑与页面标题；meta.requiresAuth 控制登录拦截。
+ * meta.title 用于面包屑与页面标题；meta.public 免登录；meta.writeOnly 仅 operator/admin 可进入。
  */
 import { createRouter, createWebHistory } from 'vue-router';
 import { useAuthStore } from '@/stores/auth.js';
@@ -99,7 +99,7 @@ const routes = [
         path: 'finished-sheets/:id',
         name: 'finished-sheet-edit',
         component: () => import('@/views/FinishedSheetEditView.vue'),
-        meta: { title: '细码单录入', hidden: true },
+        meta: { title: '细码单录入', hidden: true, writeOnly: true },
       },
       {
         path: 'reports/loss',
@@ -139,6 +139,10 @@ router.beforeEach(async (to) => {
   }
   if (!auth.isLoggedIn) {
     return { name: 'login', query: to.fullPath !== '/' ? { redirect: to.fullPath } : {} };
+  }
+  // 写操作页面（录入/编辑）仅 operator/admin 可进入；viewer 只读浏览
+  if (to.meta.writeOnly && !auth.canWrite) {
+    return { name: 'dashboard' };
   }
   return true;
 });

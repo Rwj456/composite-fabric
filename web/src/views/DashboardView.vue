@@ -133,7 +133,7 @@ import { Refresh } from '@element-plus/icons-vue';
 import {
   XxlStatCard, XxlPanel, XxlButton, XxlDataTable, XxlNumCell, XxlDivider, XxlTag,
 } from '@/components/index.js';
-import { dashboardApi } from '@/api/dashboard.js';
+import { dashboardApi } from '@composite-fabric/api';
 import { fmtPercent } from '@/utils/format.js';
 
 /** 看板最近工单的状态文案（后端 summary 只给 status 数字） */

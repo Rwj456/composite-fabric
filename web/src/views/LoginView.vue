@@ -30,7 +30,7 @@
         </XxlButton>
       </el-form>
 
-      <div class="login__hint">
+      <div v-if="accounts.length" class="login__hint">
         <p>演示账号（开发种子数据）</p>
         <div class="login__accounts">
           <span v-for="a in accounts" :key="a.u" class="login__account" @click="pick(a)">
@@ -63,12 +63,14 @@ const rules = {
   password: [{ required: true, message: '请输入密码', trigger: 'blur' }],
 };
 
-// 种子账号（仅便于演示；生产环境应移除）
-const accounts = [
-  { u: 'admin', p: 'admin123', r: '管理员' },
-  { u: 'operator', p: 'operator123', r: '操作员' },
-  { u: 'viewer', p: 'viewer123', r: '只读' },
-];
+// 种子账号（仅开发环境展示，便于演示；生产构建不渲染）
+const accounts = import.meta.env.DEV
+  ? [
+      { u: 'admin', p: 'admin123', r: '管理员' },
+      { u: 'operator', p: 'operator123', r: '操作员' },
+      { u: 'viewer', p: 'viewer123', r: '只读' },
+    ]
+  : [];
 
 function pick(a) {
   form.username = a.u;

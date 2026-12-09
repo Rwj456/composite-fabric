@@ -95,7 +95,7 @@ import { Plus } from '@element-plus/icons-vue';
 import {
   XxlPanel, XxlButton, XxlSearchBar, XxlDataTable, XxlTag, XxlModal, XxlFormItem, XxlInput,
 } from '@/components/index.js';
-import { customerApi } from '@/api/customer.js';
+import { customerApi } from '@composite-fabric/api';
 import { useAuthStore } from '@/stores/auth.js';
 
 const auth = useAuthStore();

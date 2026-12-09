@@ -123,8 +123,8 @@ import {
   XxlPanel, XxlButton, XxlSearchBar, XxlDataTable, XxlTag, XxlModal, XxlFormItem,
   XxlNumCell, XxlSteps, ProductionUnitPicker, BrushingLossPanel,
 } from '@/components/index.js';
-import { brushingOrderApi } from '@/api/brushingOrder.js';
-import { supplierApi } from '@/api/supplier.js';
+import { brushingOrderApi } from '@composite-fabric/api';
+import { supplierApi } from '@composite-fabric/api';
 import { statusTagType } from '@/utils/format.js';
 import { useAuthStore } from '@/stores/auth.js';
 

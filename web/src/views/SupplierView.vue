@@ -174,7 +174,7 @@ import {
   XxlPanel, XxlButton, XxlSearchBar, XxlDataTable, XxlTag, XxlModal, XxlFormItem,
   XxlInput, XxlSelect, XxlNumber,
 } from '@/components/index.js';
-import { supplierApi, supplierTypeApi } from '@/api/supplier.js';
+import { supplierApi, supplierTypeApi } from '@composite-fabric/api';
 import { useAuthStore } from '@/stores/auth.js';
 
 const auth = useAuthStore();

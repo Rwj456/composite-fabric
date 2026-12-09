@@ -103,9 +103,9 @@ import {
   XxlPanel, XxlButton, XxlSearchBar, XxlDataTable, XxlTag, XxlModal,
   XxlFormItem, ProductionUnitPicker, DyeingOrderCard,
 } from '@/components/index.js';
-import { dyeingOrderApi } from '@/api/dyeingOrder.js';
-import { brushingOrderApi } from '@/api/brushingOrder.js';
-import { supplierApi } from '@/api/supplier.js';
+import { dyeingOrderApi } from '@composite-fabric/api';
+import { brushingOrderApi } from '@composite-fabric/api';
+import { supplierApi } from '@composite-fabric/api';
 import { statusTagType, fmtWeight } from '@/utils/format.js';
 import { useAuthStore } from '@/stores/auth.js';
 

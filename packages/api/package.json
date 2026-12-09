@@ -1,0 +1,15 @@
+{
+  "name": "@composite-fabric/api",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "复合面料生产管理系统 · 共享 API 客户端（HTTP + 16 个业务模块，web/mobile 共用）",
+  "main": "src/index.js",
+  "exports": {
+    ".": "./src/index.js",
+    "./http": "./src/http.js"
+  },
+  "peerDependencies": {
+    "axios": "^1.7.7"
+  }
+}

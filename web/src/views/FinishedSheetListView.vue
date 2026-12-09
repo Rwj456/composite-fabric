@@ -93,8 +93,8 @@ import { Plus } from '@element-plus/icons-vue';
 import {
   XxlPanel, XxlButton, XxlSearchBar, XxlDataTable, XxlTag,
 } from '@/components/index.js';
-import { finishedSheetApi } from '@/api/finishedSheet.js';
-import { customerApi } from '@/api/customer.js';
+import { finishedSheetApi } from '@composite-fabric/api';
+import { customerApi } from '@composite-fabric/api';
 import { useAuthStore } from '@/stores/auth.js';
 
 const router = useRouter();

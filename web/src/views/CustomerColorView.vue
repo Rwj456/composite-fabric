@@ -107,9 +107,9 @@ import {
   XxlPanel, XxlButton, XxlSearchBar, XxlDataTable, XxlTag, XxlModal,
   XxlFormItem, XxlInput, XxlSelect, XxlNumCell, CustomerColorMatrix,
 } from '@/components/index.js';
-import { customerColorApi } from '@/api/customerColor.js';
-import { customerApi } from '@/api/customer.js';
-import { colorCodeApi } from '@/api/colorCode.js';
+import { customerColorApi } from '@composite-fabric/api';
+import { customerApi } from '@composite-fabric/api';
+import { colorCodeApi } from '@composite-fabric/api';
 import { useAuthStore } from '@/stores/auth.js';
 
 const auth = useAuthStore();

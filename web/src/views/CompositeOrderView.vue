@@ -206,9 +206,9 @@ import {
   XxlPanel, XxlButton, XxlSearchBar, XxlDataTable, XxlTag, XxlModal, XxlFormItem, XxlSelect,
   XxlNumber, XxlDatePicker, XxlInput, XxlSteps, ProductionUnitPicker, CompositePanel,
 } from '@/components/index.js';
-import { compositeOrderApi } from '@/api/compositeOrder.js';
-import { allocationApi } from '@/api/allocation.js';
-import { supplierApi } from '@/api/supplier.js';
+import { compositeOrderApi } from '@composite-fabric/api';
+import { allocationApi } from '@composite-fabric/api';
+import { supplierApi } from '@composite-fabric/api';
 import { statusTagType, num } from '@/utils/format.js';
 import { PROCESS_TYPE_LABEL } from '@/utils/composite.js';
 import { useAuthStore } from '@/stores/auth.js';

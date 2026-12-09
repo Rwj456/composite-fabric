@@ -35,3 +35,6 @@ backups/
 # Windows 系统文件
 Thumbs.db
 Desktop.ini
+
+# Agent 本地状态
+.atomcode/

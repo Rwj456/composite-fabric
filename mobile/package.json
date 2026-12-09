@@ -1,0 +1,26 @@
+{
+  "name": "composite-fabric-mobile",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "复合面料生产管理系统 · H5 移动端",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview --port 4174"
+  },
+  "dependencies": {
+    "@composite-fabric/api": "workspace:*",
+    "axios": "^1.7.7",
+    "dayjs": "^1.11.13",
+    "pinia": "^2.2.6",
+    "vant": "^4.10.2",
+    "vue": "^3.5.13",
+    "vue-router": "^4.4.5"
+  },
+  "devDependencies": {
+    "@vitejs/plugin-vue": "^5.2.1",
+    "playwright": "^1.65.2",
+    "vite": "^5.4.11"
+  }
+}

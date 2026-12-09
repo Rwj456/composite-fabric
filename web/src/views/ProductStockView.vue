@@ -79,8 +79,8 @@ import { Refresh } from '@element-plus/icons-vue';
 import {
   XxlPanel, XxlButton, XxlSearchBar, XxlDataTable, XxlTag, XxlStatCard,
 } from '@/components/index.js';
-import { compositeOrderApi } from '@/api/compositeOrder.js';
-import { tiedyeOrderApi } from '@/api/tiedyeOrder.js';
+import { compositeOrderApi } from '@composite-fabric/api';
+import { tiedyeOrderApi } from '@composite-fabric/api';
 import { statusTagType } from '@/utils/format.js';
 
 const loading = ref(false);

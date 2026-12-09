@@ -133,8 +133,8 @@ import {
   XxlFormItem, XxlInput, XxlSelect, XxlDatePicker, XxlNumber,
 } from '@/components/index.js';
 import XxlButton from '../l1/XxlButton.vue';
-import { greyBatchApi } from '@/api/greyBatch.js';
-import { machineApi } from '@/api/machine.js';
+import { greyBatchApi } from '@composite-fabric/api';
+import { machineApi } from '@composite-fabric/api';
 import { calcUnitWeight, calcTotalAmount, fmtWeight, fmtMoney, num } from '@/utils/format.js';
 
 /**

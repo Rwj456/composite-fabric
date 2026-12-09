@@ -100,8 +100,8 @@ import {
   XxlPanel, XxlButton, XxlSearchBar, XxlDataTable, XxlModal, XxlFormItem,
   XxlInput, XxlNumber, XxlEmpty, GreyAllocationPanel,
 } from '@/components/index.js';
-import { allocationApi } from '@/api/allocation.js';
-import { greyBatchApi } from '@/api/greyBatch.js';
+import { allocationApi } from '@composite-fabric/api';
+import { greyBatchApi } from '@composite-fabric/api';
 import { useAuthStore } from '@/stores/auth.js';
 
 const auth = useAuthStore();

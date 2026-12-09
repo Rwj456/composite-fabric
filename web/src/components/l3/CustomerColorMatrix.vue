@@ -50,7 +50,7 @@
 
 <script setup>
 import { ref, computed, onMounted } from 'vue';
-import { customerColorApi } from '@/api/customerColor.js';
+import { customerColorApi } from '@composite-fabric/api';
 import { fmtPercent, lossLevel } from '@/utils/format.js';
 
 /**

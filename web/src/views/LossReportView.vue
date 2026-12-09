@@ -74,9 +74,9 @@ import { Refresh, Download } from '@element-plus/icons-vue';
 import {
   XxlPanel, XxlButton, XxlSearchBar, XxlStatCard, XxlTag, LossSummaryTable,
 } from '@/components/index.js';
-import { reportApi } from '@/api/dashboard.js';
-import { customerApi } from '@/api/customer.js';
-import { colorCodeApi } from '@/api/colorCode.js';
+import { reportApi } from '@composite-fabric/api';
+import { customerApi } from '@composite-fabric/api';
+import { colorCodeApi } from '@composite-fabric/api';
 import { fmtWeight, fmtPercent } from '@/utils/format.js';
 
 const loading = ref(false);

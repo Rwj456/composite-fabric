@@ -11,7 +11,8 @@ import '@/styles/global.css';
 
 import App from './App.vue';
 import router from './router/index.js';
-import { setErrorNotifier } from '@/api/http.js';
+import { setErrorNotifier, setUnauthorizedHandler } from '@composite-fabric/api/http';
+import { useAuthStore } from '@/stores/auth.js';
 
 const app = createApp(App);
 
@@ -26,5 +27,15 @@ for (const [name, comp] of Object.entries(ElIcons)) {
 
 // 把全局错误提示接到 Element Plus，避免各页面重复弹窗
 setErrorNotifier((msg) => ElMessage({ message: msg, type: 'error', duration: 3200, showClose: true }));
+
+// 401 且刷新失败：清会话并跳转登录页（携带原路径便于登录后回跳）
+setUnauthorizedHandler(() => {
+  const auth = useAuthStore();
+  auth.clearSession();
+  const current = router.currentRoute.value;
+  if (current.name !== 'login') {
+    router.replace({ name: 'login', query: current.fullPath !== '/' ? { redirect: current.fullPath } : {} });
+  }
+});
 
 app.mount('#app');

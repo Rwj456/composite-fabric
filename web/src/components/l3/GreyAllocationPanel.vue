@@ -194,10 +194,10 @@ import {
   XxlSelect, XxlNumber, XxlInput, XxlButton, XxlDataTable,
 } from '@/components/index.js';
 import ProductionUnitPicker from './ProductionUnitPicker.vue';
-import { greyBatchApi } from '@/api/greyBatch.js';
-import { allocationApi } from '@/api/allocation.js';
-import { customerApi } from '@/api/customer.js';
-import { tiedyeOrderApi } from '@/api/tiedyeOrder.js';
+import { greyBatchApi } from '@composite-fabric/api';
+import { allocationApi } from '@composite-fabric/api';
+import { customerApi } from '@composite-fabric/api';
+import { tiedyeOrderApi } from '@composite-fabric/api';
 import { calcUnitWeight, fmtWeight, num } from '@/utils/format.js';
 
 /**
