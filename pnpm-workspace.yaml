@@ -3,11 +3,8 @@ packages:
   - 'server'
   - 'web'
   - 'mobile'
+
 allowBuilds:
   better-sqlite3: true
   esbuild: true
   vue-demi: true
-onlyBuiltDependencies:
-  - esbuild
-  - vue-demi
-  - better-sqlite3
