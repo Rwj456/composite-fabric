@@ -13,6 +13,7 @@
 import { getDb } from '../../db/index.js';
 import { tiedyeOrderRepository } from './tiedyeOrder.repository.js';
 import { allocationRepository } from '../allocation/allocation.repository.js';
+import { customerRepository } from '../customer/customer.repository.js';
 import { supplierService } from '../supplier/supplier.service.js';
 import { NotFoundError, BusinessError, ErrorCode } from '../../utils/errors.js';
 import { calcProcessingFee } from '../../utils/calc.js';
@@ -33,7 +34,7 @@ function decorate(row) {
 }
 
 async function assertCustomerExists(customerId) {
-  const row = await getDb().queryOne('SELECT id, name FROM customer WHERE id = ?', [customerId]);
+  const row = await customerRepository.findById(customerId);
   if (!row) throw new NotFoundError('客户不存在');
   return row;
 }

@@ -43,7 +43,8 @@ export const authService = {
       logger.warn('login failed: user not found or disabled', { username });
       throw new UnauthorizedError('用户名或密码错误');
     }
-    const okPwd = bcrypt.compareSync(password, user.password_hash);
+    // 异步 bcrypt：避免同步哈希计算阻塞事件循环（登录高峰时卡住全部请求）
+    const okPwd = await bcrypt.compare(password, user.password_hash);
     if (!okPwd) {
       logger.warn('login failed: bad password', { username });
       throw new UnauthorizedError('用户名或密码错误');
@@ -86,8 +87,17 @@ export const authService = {
     const user = await db.queryOne('SELECT * FROM app_user WHERE id = ?', [payload.sub]);
     if (!user || Number(user.status) !== 1) throw new UnauthorizedError('账号不可用');
 
-    // 轮换：吊销旧令牌
-    await db.execute('UPDATE refresh_token SET revoked = 1 WHERE id = ?', [record.id]);
+    // 轮换：原子吊销旧令牌（条件 UPDATE 防并发重放——
+    // 两个并发 refresh 同时读到 revoked=0 时，至多一个能拿到 affectedRows=1）
+    const revokeResult = await db.execute(
+      'UPDATE refresh_token SET revoked = 1 WHERE id = ? AND revoked = 0',
+      [record.id]
+    );
+    if (revokeResult.affectedRows === 0) {
+      // 令牌已被并发请求吊销（重放攻击或竞态），拒绝本次刷新
+      logger.warn('refresh rejected: token revoked concurrently', { jti: payload.jti });
+      throw new UnauthorizedError('刷新令牌已失效，请重新登录', ErrorCode.TOKEN_EXPIRED);
+    }
     const accessToken = signAccessToken(user);
     const { token: newRefresh } = signRefreshToken(user);
     await db.execute(

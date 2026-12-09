@@ -57,7 +57,9 @@ class SqliteAdapter {
         return { affectedRows: info.changes, insertId: Number(info.lastInsertRowid) };
       },
     };
-    this.db.exec('BEGIN');
+    // BEGIN IMMEDIATE：立即获取 RESERVED 锁，避免 DEFERRED 事务下
+    // 两个并发事务同时通过校验再写入导致超卖（如分配匹数超批次剩余）
+    this.db.exec('BEGIN IMMEDIATE');
     try {
       const result = await fn(runner);
       this.db.exec('COMMIT');
@@ -122,7 +124,9 @@ class NodeSqliteAdapter {
         return { affectedRows: Number(info.changes), insertId: Number(info.lastInsertRowid) };
       },
     };
-    this.db.exec('BEGIN');
+    // BEGIN IMMEDIATE：立即获取 RESERVED 锁，避免 DEFERRED 事务下
+    // 两个并发事务同时通过校验再写入导致超卖（如分配匹数超批次剩余）
+    this.db.exec('BEGIN IMMEDIATE');
     try {
       const result = await fn(runner);
       this.db.exec('COMMIT');

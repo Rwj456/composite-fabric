@@ -61,6 +61,14 @@ export const brushingOrderRepository = {
     return getDb().queryOne('SELECT * FROM brushing_order WHERE customer_color_id = ?', [customerColorId]);
   },
 
+  /** 按印染工单 id 查引用（撤销印染前的下游检查） */
+  async findByDyeingOrder(dyeingOrderId) {
+    return getDb().queryOne(
+      'SELECT id, order_no FROM brushing_order WHERE dyeing_order_id = ?',
+      [dyeingOrderId]
+    );
+  },
+
   /**
    * 取当天该前缀下已用的最大序号（-NNN 后缀）。
    * 不依赖行数，避免与历史/种子数据冲突导致唯一键碰撞。

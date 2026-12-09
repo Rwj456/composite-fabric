@@ -126,7 +126,7 @@ export const brushingOrderService = {
         tx
       );
       if (Number(unit.status) < 1) {
-        await customerColorRepository.update(dto.customerColorId, { status: 1 });
+        await customerColorRepository.update(dto.customerColorId, { status: 1 }, tx);
       }
       return newId;
     });

@@ -168,7 +168,7 @@ export const compositeOrderService = {
         tx
       );
       if (Number(inputs.unit.status) < 1) {
-        await customerColorRepository.update(dto.customerColorId, { status: 1 });
+        await customerColorRepository.update(dto.customerColorId, { status: 1 }, tx);
       }
       return newId;
     });

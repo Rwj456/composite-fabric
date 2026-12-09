@@ -74,16 +74,17 @@ export const customerColorRepository = {
     );
   },
 
-  async create(data) {
-    const r = await getDb().execute(
+  async create(data, runner = null) {
+    const exec = (sql, p) => (runner ? runner.execute(sql, p) : getDb().execute(sql, p));
+    const r = await exec(
       'INSERT INTO customer_color (customer_id, color_code_id, demand_remark, status) VALUES (?,?,?,?)',
       [data.customerId, data.colorCodeId, data.demandRemark ?? null, data.status ?? 0]
     );
     return r.insertId;
   },
 
-  async update(id, data) {
-    const db = getDb();
+  async update(id, data, runner = null) {
+    const exec = (sql, p) => (runner ? runner.execute(sql, p) : getDb().execute(sql, p));
     const fields = [];
     const params = [];
     const map = { demandRemark: 'demand_remark', status: 'status' };
@@ -92,12 +93,13 @@ export const customerColorRepository = {
     }
     if (!fields.length) return 0;
     params.push(id);
-    const r = await db.execute(`UPDATE customer_color SET ${fields.join(', ')} WHERE id = ?`, params);
+    const r = await exec(`UPDATE customer_color SET ${fields.join(', ')} WHERE id = ?`, params);
     return r.affectedRows;
   },
 
-  async remove(id) {
-    return getDb().execute('DELETE FROM customer_color WHERE id = ?', [id]);
+  async remove(id, runner = null) {
+    const exec = (sql, p) => (runner ? runner.execute(sql, p) : getDb().execute(sql, p));
+    return exec('DELETE FROM customer_color WHERE id = ?', [id]);
   },
 
   /** 该生产单元是否已有分配/印染/摇绒等下游引用 */

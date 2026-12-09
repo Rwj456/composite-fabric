@@ -11,6 +11,7 @@ import { getDb } from '../../db/index.js';
 import { allocationRepository } from './allocation.repository.js';
 import { greyBatchRepository } from '../greyBatch/greyBatch.repository.js';
 import { customerColorRepository } from '../customerColor/customerColor.repository.js';
+import { customerRepository } from '../customer/customer.repository.js';
 import { NotFoundError, BusinessError, ErrorCode } from '../../utils/errors.js';
 import { calcUnitWeight, calcAllocatedWeight } from '../../utils/calc.js';
 import { toNum, toNum0, round } from '../../utils/http.js';
@@ -66,7 +67,7 @@ export const allocationService = {
     let batch = null;
     if (isBottom) {
       // 底部：池分配，不关联来源采购批次（batchId 忽略）
-      const customer = await getDb().queryOne('SELECT id, name FROM customer WHERE id = ?', [dto.customerId]);
+      const customer = await customerRepository.findById(dto.customerId);
       if (!customer) throw new NotFoundError('客户不存在');
       customerId = Number(dto.customerId);
       bottomColorName = String(dto.bottomColorName || '').trim();
@@ -144,9 +145,9 @@ export const allocationService = {
       if (!isBottom) {
         const status = (await allocationRepository.sumRollsByBatch(batchId, null, tx)) >= batchRolls ? 2 : 1;
         await greyBatchRepository.update(batchId, { status }, tx);
-        // 推进生产单元状态（待生产 → 生产中）
+        // 推进生产单元状态（待生产 → 生产中）——必须在事务内执行（传 tx）
         if (Number(unit.status) === 0) {
-          await customerColorRepository.update(customerColorId, { status: 1 });
+          await customerColorRepository.update(customerColorId, { status: 1 }, tx);
         }
       }
 

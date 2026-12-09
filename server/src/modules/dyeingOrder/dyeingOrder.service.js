@@ -9,6 +9,7 @@
 import { dyeingOrderRepository } from './dyeingOrder.repository.js';
 import { allocationRepository } from '../allocation/allocation.repository.js';
 import { customerColorRepository } from '../customerColor/customerColor.repository.js';
+import { brushingOrderRepository } from '../brushingOrder/brushingOrder.repository.js';
 import { supplierService } from '../supplier/supplier.service.js';
 import { NotFoundError, BusinessError, ErrorCode } from '../../utils/errors.js';
 import { makeOrderNo, toNum, toNum0, round, ymd } from '../../utils/http.js';
@@ -85,9 +86,9 @@ export const dyeingOrderService = {
         },
         tx
       );
-      // 生产单元状态推进
+      // 生产单元状态推进——必须在事务内执行（传 tx）
       if (Number(unit.status) < 1) {
-        await customerColorRepository.update(dto.customerColorId, { status: 1 });
+        await customerColorRepository.update(dto.customerColorId, { status: 1 }, tx);
       }
       return newId;
     });
@@ -131,10 +132,7 @@ export const dyeingOrderService = {
     if (!current) throw new NotFoundError('印染工单不存在');
 
     // 若下游已有摇绒工单，需先撤销摇绒
-    const brushing = await getDb().queryOne(
-      'SELECT id, order_no FROM brushing_order WHERE customer_color_id = ? AND dyeing_order_id = ?',
-      [current.customer_color_id, id]
-    );
+    const brushing = await brushingOrderRepository.findByDyeingOrder(id);
     if (brushing) {
       throw new BusinessError(
         `该印染工单已被摇绒工单（${brushing.order_no}）引用，请先撤销摇绒工单`,
