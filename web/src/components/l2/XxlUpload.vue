@@ -36,8 +36,8 @@ function onChange(uploadFile) {
 </script>
 
 <style scoped>
-.xxl-upload :deep(.el-upload-dragger) { padding: var(--xl-space-5); }
-.xxl-upload__icon { font-size: 36px; color: var(--xl-color-text-disabled); }
-.xxl-upload__title { margin: var(--xl-space-2) 0 0; font-size: var(--xl-font-size-sm); color: var(--xl-color-text-regular); }
-.xxl-upload__hint { margin: var(--xl-space-1) 0 0; font-size: var(--xl-font-size-xs); color: var(--xl-color-text-secondary); }
+.xxl-upload :deep(.el-upload-dragger) { padding: var(--space-5); }
+.xxl-upload__icon { font-size: 36px; color: var(--color-text-muted); }
+.xxl-upload__title { margin: var(--space-2) 0 0; font-size: var(--font-size-sm); color: var(--color-text-secondary); }
+.xxl-upload__hint { margin: var(--space-1) 0 0; font-size: var(--font-size-xs); color: var(--color-text-secondary); }
 </style>

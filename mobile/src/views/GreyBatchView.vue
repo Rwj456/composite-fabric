@@ -67,7 +67,14 @@
           placeholder="选择用途"
           @click="showComponentPicker = true"
         />
-        <van-field v-model="form.supplier" label="供应商" placeholder="选择或输入供应商" />
+        <van-field
+          v-model="form.supplier"
+          is-link
+          readonly
+          label="供应商"
+          placeholder="选择供应商"
+          @click="showSupplierPicker = true"
+        />
         <van-field v-model="form.purchase_date" label="采购日期" type="date" placeholder="选填" />
         <van-field
           v-model="machineLabel"
@@ -108,6 +115,16 @@
         @confirm="onMachineConfirm"
         @cancel="showMachinePicker = false"
         @click-cancel="showMachinePicker = false"
+      />
+    </van-popup>
+
+    <!-- 供应商选择器 -->
+    <van-popup v-model:show="showSupplierPicker" position="bottom" round>
+      <van-picker
+        :columns="supplierColumns"
+        @confirm="onSupplierConfirm"
+        @cancel="showSupplierPicker = false"
+        @click-cancel="showSupplierPicker = false"
       />
     </van-popup>
 
@@ -188,7 +205,7 @@
 <script setup>
 import { ref, reactive, computed, onMounted } from 'vue';
 import { showToast } from 'vant';
-import { greyBatchApi, allocationApi, machineApi, customerColorApi } from '@composite-fabric/api';
+import { greyBatchApi, allocationApi, machineApi, customerColorApi, supplierApi } from '@composite-fabric/api';
 import { fmtWeight } from '@/utils/format.js';
 import { useAuthStore } from '@/stores/auth.js';
 import { useListPage } from '@/composables/useListPage.js';
@@ -210,7 +227,9 @@ const form = reactive({
 
 const showComponentPicker = ref(false);
 const showMachinePicker = ref(false);
+const showSupplierPicker = ref(false);
 const machines = ref([]);
+const suppliers = ref([]);
 const componentColumns = [
   { text: '面部', value: 'face' },
   { text: '底部', value: 'bottom' },
@@ -218,6 +237,10 @@ const componentColumns = [
 const machineColumns = computed(() => [
   { text: '不指定', value: null },
   ...machines.value.map((m) => ({ text: m.name, value: m.id })),
+]);
+const supplierColumns = computed(() => [
+  { text: '请选择', value: '' },
+  ...suppliers.value.map((s) => ({ text: s.name, value: s.name })),
 ]);
 const componentLabel = computed(() => form.component === 'bottom' ? '底部' : '面部');
 const machineLabel = computed(() => {
@@ -244,6 +267,10 @@ function onComponentConfirm({ selectedOptions }) {
 function onMachineConfirm({ selectedOptions }) {
   form.machine_id = selectedOptions[0]?.value ?? null;
   showMachinePicker.value = false;
+}
+function onSupplierConfirm({ selectedOptions }) {
+  form.supplier = selectedOptions[0]?.value ?? '';
+  showSupplierPicker.value = false;
 }
 
 function resetForm() {
@@ -404,7 +431,12 @@ async function loadMachines() {
   catch { /* 下拉加载失败不阻断 */ }
 }
 
-onMounted(() => { loadMachines(); });
+async function loadSuppliers() {
+  try { suppliers.value = await supplierApi.options('grey') || []; }
+  catch { /* 下拉加载失败不阻断 */ }
+}
+
+onMounted(() => { loadMachines(); loadSuppliers(); });
 </script>
 
 <style scoped>

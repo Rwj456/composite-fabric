@@ -1,11 +1,11 @@
 <template>
-  <div class="xl-page">
-    <div class="xl-page__header">
+  <div class="page">
+    <div class="page-header">
       <div>
-        <h2 class="xl-page__title">客户管理</h2>
-        <p class="xl-page__subtitle">客户档案 · 一客户可与多个色号组合成生产单元</p>
+        <h2 class="page-title">客户管理</h2>
+        <p class="page-subtitle">客户档案 · 一客户可与多个色号组合成生产单元</p>
       </div>
-      <div class="xl-page__actions">
+      <div class="page-actions">
         <XxlButton v-if="auth.canWrite" type="primary" @click="openCreate">
           <template #icon><Plus /></template>
           新增客户
@@ -14,7 +14,7 @@
     </div>
 
     <XxlPanel flush>
-      <div class="toolbar">
+      <div class="table-toolbar">
         <XxlSearchBar
           v-model="query"
           :fields="searchFields"
@@ -191,7 +191,6 @@ onMounted(load);
 </script>
 
 <style scoped>
-.toolbar { padding: var(--xl-space-4) var(--xl-space-5); border-bottom: 1px solid var(--xl-color-border); }
-.strong { font-weight: var(--xl-font-weight-medium); }
-.muted { color: var(--xl-color-text-secondary); font-size: var(--xl-font-size-sm); }
+.strong { font-weight: var(--font-weight-medium); }
+.muted { color: var(--color-text-secondary); font-size: var(--font-size-sm); }
 </style>

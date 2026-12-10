@@ -40,9 +40,9 @@
     </div>
 
     <div class="matrix__legend">
-      <span><i class="dot" style="background: var(--xl-color-success)" /> 已完成</span>
-      <span><i class="dot" style="background: var(--xl-color-warning)" /> 生产中</span>
-      <span><i class="dot" style="background: var(--xl-color-info)" /> 待生产</span>
+      <span><i class="dot" style="background: var(--color-success)" /> 已完成</span>
+      <span><i class="dot" style="background: var(--color-warning)" /> 生产中</span>
+      <span><i class="dot" style="background: var(--color-info)" /> 待生产</span>
       <span class="matrix__hint">点击空白格快速挂接生产单元</span>
     </div>
   </div>
@@ -113,43 +113,43 @@ onMounted(load);
 </script>
 
 <style scoped>
-.matrix { display: flex; flex-direction: column; gap: var(--xl-space-3); }
-.matrix__scroll { overflow: auto; max-height: 560px; border: 1px solid var(--xl-color-border); border-radius: var(--xl-radius-md); }
+.matrix { display: flex; flex-direction: column; gap: var(--space-3); }
+.matrix__scroll { overflow: auto; max-height: 560px; border: 1px solid var(--color-border); border-radius: var(--radius-md); }
 
-.matrix__table { border-collapse: separate; border-spacing: 0; font-size: var(--xl-font-size-xs); min-width: 100%; }
+.matrix__table { border-collapse: separate; border-spacing: 0; font-size: var(--font-size-xs); min-width: 100%; }
 .matrix__table th, .matrix__table td {
-  border-right: 1px solid var(--xl-color-border);
-  border-bottom: 1px solid var(--xl-color-border);
-  padding: var(--xl-space-2);
+  border-right: 1px solid var(--color-border);
+  border-bottom: 1px solid var(--color-border);
+  padding: var(--space-2);
   text-align: center;
   white-space: nowrap;
 }
 .matrix__corner, .matrix__row-head {
   position: sticky; left: 0; z-index: 2;
-  background: var(--xl-table-header-bg);
+  background: var(--table-header-bg);
   text-align: left; min-width: 130px;
 }
 .matrix__col-head {
   position: sticky; top: 0; z-index: 1;
-  background: var(--xl-table-header-bg);
+  background: var(--table-header-bg);
   min-width: 88px;
 }
 .matrix__corner { top: 0; z-index: 3; }
-.col-head__code { font-weight: var(--xl-font-weight-medium); }
-.col-head__name { color: var(--xl-color-text-secondary); font-weight: var(--xl-font-weight-regular); font-size: 11px; }
-.row-head__name { font-weight: var(--xl-font-weight-medium); }
-.row-head__code { color: var(--xl-color-text-secondary); font-weight: var(--xl-font-weight-regular); font-size: 11px; }
+.col-head__code { font-weight: var(--font-weight-medium); }
+.col-head__name { color: var(--color-text-secondary); font-weight: var(--font-weight-normal); font-size: 11px; }
+.row-head__name { font-weight: var(--font-weight-medium); }
+.row-head__code { color: var(--color-text-secondary); font-weight: var(--font-weight-normal); font-size: 11px; }
 
-.matrix__cell { cursor: pointer; height: 46px; transition: background var(--xl-duration-fast) var(--xl-easing-standard); }
-.matrix__cell:hover { background: var(--xl-color-bg-hover); }
-.matrix__cell.is-empty .cell__empty { color: var(--xl-color-text-disabled); font-size: var(--xl-font-size-lg); }
-.matrix__cell.is-status-0 { background: color-mix(in srgb, var(--xl-color-info) 10%, transparent); }
-.matrix__cell.is-status-1 { background: color-mix(in srgb, var(--xl-color-warning) 12%, transparent); }
-.matrix__cell.is-status-2 { background: color-mix(in srgb, var(--xl-color-success) 12%, transparent); }
+.matrix__cell { cursor: pointer; height: 46px; transition: background var(--duration-fast) var(--ease-out); }
+.matrix__cell:hover { background: var(--color-surface-hover); }
+.matrix__cell.is-empty .cell__empty { color: var(--color-text-muted); font-size: var(--font-size-lg); }
+.matrix__cell.is-status-0 { background: color-mix(in srgb, var(--color-info) 10%, transparent); }
+.matrix__cell.is-status-1 { background: color-mix(in srgb, var(--color-warning) 12%, transparent); }
+.matrix__cell.is-status-2 { background: color-mix(in srgb, var(--color-success) 12%, transparent); }
 .cell__status { display: block; }
 .cell__loss { display: block; font-size: 11px; }
 
-.matrix__legend { display: flex; align-items: center; gap: var(--xl-space-4); font-size: var(--xl-font-size-xs); color: var(--xl-color-text-secondary); flex-wrap: wrap; }
-.matrix__legend .dot { width: 8px; height: 8px; border-radius: var(--xl-radius-full); display: inline-block; margin-right: 4px; }
-.matrix__hint { color: var(--xl-color-text-disabled); }
+.matrix__legend { display: flex; align-items: center; gap: var(--space-4); font-size: var(--font-size-xs); color: var(--color-text-secondary); flex-wrap: wrap; }
+.matrix__legend .dot { width: 8px; height: 8px; border-radius: var(--radius-full); display: inline-block; margin-right: 4px; }
+.matrix__hint { color: var(--color-text-muted); }
 </style>

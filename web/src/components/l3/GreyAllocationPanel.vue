@@ -166,7 +166,7 @@
         :loading="loadingAlloc"
         :pagination="false"
         empty-text="该批次尚未分配"
-        :max-height="320"
+        :max-height="allocations.length > 0 ? 320 : undefined"
       >
         <template #customer_name="{ row }">
           <span>{{ row.customer_short_name || row.customer_name }}</span>
@@ -371,35 +371,35 @@ watch(() => props.canWrite, () => {});
 </script>
 
 <style scoped>
-.alloc-panel { display: grid; grid-template-columns: 1fr 1.2fr 1.4fr; gap: var(--xl-space-4); }
+.alloc-panel { display: grid; grid-template-columns: 1fr 1.2fr 1.4fr; gap: var(--space-4); }
 @media (max-width: 1200px) { .alloc-panel { grid-template-columns: 1fr; } }
 
-.alloc-panel__section { display: flex; flex-direction: column; gap: var(--xl-space-3); }
-.alloc-panel__label { font-size: var(--xl-font-size-sm); font-weight: var(--xl-font-weight-medium); color: var(--xl-color-text-regular); }
+.alloc-panel__section { display: flex; flex-direction: column; gap: var(--space-3); }
+.alloc-panel__label { font-size: var(--font-size-sm); font-weight: var(--font-weight-medium); color: var(--color-text-secondary); }
 
-.alloc-panel__batch { padding: var(--xl-space-3) var(--xl-space-4); display: flex; flex-direction: column; gap: var(--xl-space-2); }
-.batch-row { display: flex; justify-content: space-between; align-items: baseline; font-size: var(--xl-font-size-sm); }
-.batch-row > span:first-child { color: var(--xl-color-text-secondary); }
-.batch-row .sep { color: var(--xl-color-text-disabled); margin: 0 2px; }
-.remain.is-zero { color: var(--xl-color-danger); }
+.alloc-panel__batch { padding: var(--space-3) var(--space-4); display: flex; flex-direction: column; gap: var(--space-2); }
+.batch-row { display: flex; justify-content: space-between; align-items: baseline; font-size: var(--font-size-sm); }
+.batch-row > span:first-child { color: var(--color-text-secondary); }
+.batch-row .sep { color: var(--color-text-muted); margin: 0 2px; }
+.remain.is-zero { color: var(--color-danger); }
 
-.alloc-panel__input { display: flex; align-items: center; gap: var(--xl-space-3); }
-.alloc-panel__input-label { width: 64px; flex: 0 0 64px; font-size: var(--xl-font-size-sm); color: var(--xl-color-text-secondary); }
+.alloc-panel__input { display: flex; align-items: center; gap: var(--space-3); }
+.alloc-panel__input-label { width: 64px; flex: 0 0 64px; font-size: var(--font-size-sm); color: var(--color-text-secondary); }
 .alloc-panel__quick { flex: 0 0 auto; }
 
 .alloc-panel__preview {
-  padding: var(--xl-space-3) var(--xl-space-4);
-  border-radius: var(--xl-radius-md);
-  display: flex; flex-direction: column; gap: var(--xl-space-2);
-  background: var(--xl-color-bg-hover);
+  padding: var(--space-3) var(--space-4);
+  border-radius: var(--radius-md);
+  display: flex; flex-direction: column; gap: var(--space-2);
+  background: var(--color-surface-hover);
 }
-.alloc-panel__preview.is-error { background: var(--xl-loss-bad-bg); }
-.preview-item { display: flex; align-items: baseline; gap: var(--xl-space-2); }
-.preview-item__label { font-size: var(--xl-font-size-sm); color: var(--xl-color-text-secondary); }
-.preview-item__value { font-size: var(--xl-font-size-lg); font-weight: var(--xl-font-weight-semibold); }
-.preview-item__value.is-danger { color: var(--xl-loss-bad); }
-.preview-item__unit { font-size: var(--xl-font-size-xs); color: var(--xl-color-text-secondary); }
-.preview-item__formula { font-size: var(--xl-font-size-xs); color: var(--xl-color-text-disabled); }
+.alloc-panel__preview.is-error { background: var(--loss-bad-bg); }
+.preview-item { display: flex; align-items: baseline; gap: var(--space-2); }
+.preview-item__label { font-size: var(--font-size-sm); color: var(--color-text-secondary); }
+.preview-item__value { font-size: var(--font-size-lg); font-weight: var(--font-weight-semibold); }
+.preview-item__value.is-danger { color: var(--loss-bad); }
+.preview-item__unit { font-size: var(--font-size-xs); color: var(--color-text-secondary); }
+.preview-item__formula { font-size: var(--font-size-xs); color: var(--color-text-muted); }
 
 .alloc-panel__submit { align-self: flex-start; }
 </style>

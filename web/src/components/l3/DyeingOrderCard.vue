@@ -154,28 +154,28 @@ watch(() => props.order, (o) => fill(o));
 </script>
 
 <style scoped>
-.dyeing-card { display: flex; flex-direction: column; gap: var(--xl-space-4); }
+.dyeing-card { display: flex; flex-direction: column; gap: var(--space-4); }
 .dyeing-card__head { display: flex; align-items: center; justify-content: space-between; }
-.dyeing-card__no .label, .dyeing-card__unit .label { font-size: var(--xl-font-size-xs); color: var(--xl-color-text-secondary); margin-right: var(--xl-space-2); }
-.dyeing-card__no .value { font-weight: var(--xl-font-weight-semibold); font-size: var(--xl-font-size-base); }
-.dyeing-card__unit .value { font-weight: var(--xl-font-weight-medium); }
-.dyeing-card__unit .value.is-placeholder { color: var(--xl-color-text-disabled); font-weight: var(--xl-font-weight-regular); }
+.dyeing-card__no .label, .dyeing-card__unit .label { font-size: var(--font-size-xs); color: var(--color-text-secondary); margin-right: var(--space-2); }
+.dyeing-card__no .value { font-weight: var(--font-weight-semibold); font-size: var(--font-size-base); }
+.dyeing-card__unit .value { font-weight: var(--font-weight-medium); }
+.dyeing-card__unit .value.is-placeholder { color: var(--color-text-muted); font-weight: var(--font-weight-normal); }
 
 .dyeing-card__readonly {
-  display: flex; align-items: center; gap: var(--xl-space-2);
-  padding: var(--xl-space-3) var(--xl-space-4);
-  background: var(--xl-color-bg-hover);
-  border-radius: var(--xl-radius-md);
+  display: flex; align-items: center; gap: var(--space-2);
+  padding: var(--space-3) var(--space-4);
+  background: var(--color-surface-hover);
+  border-radius: var(--radius-md);
   width: fit-content;
 }
-.dyeing-card__readonly .label { font-size: var(--xl-font-size-sm); color: var(--xl-color-text-secondary); }
-.dyeing-card__readonly .unit { font-size: var(--xl-font-size-xs); color: var(--xl-color-text-secondary); }
-.dyeing-card__readonly :deep(.xl-readonly-value) { font-size: var(--xl-font-size-lg); font-weight: var(--xl-font-weight-semibold); color: var(--xl-color-text-primary); }
-.hint-icon { color: var(--xl-color-text-secondary); cursor: help; }
-.dyeing-card__note { font-size: var(--xl-font-size-xs); color: var(--xl-color-text-disabled); }
+.dyeing-card__readonly .label { font-size: var(--font-size-sm); color: var(--color-text-secondary); }
+.dyeing-card__readonly .unit { font-size: var(--font-size-xs); color: var(--color-text-secondary); }
+.dyeing-card__readonly :deep(.xl-readonly-value) { font-size: var(--font-size-lg); font-weight: var(--font-weight-semibold); color: var(--color-text); }
+.hint-icon { color: var(--color-text-secondary); cursor: help; }
+.dyeing-card__note { font-size: var(--font-size-xs); color: var(--color-text-muted); }
 
 .dyeing-card__footer {
-  display: flex; justify-content: flex-end; gap: var(--xl-space-2);
-  padding-top: var(--xl-space-4); border-top: 1px solid var(--xl-color-border);
+  display: flex; justify-content: flex-end; gap: var(--space-2);
+  padding-top: var(--space-4); border-top: 1px solid var(--color-border);
 }
 </style>

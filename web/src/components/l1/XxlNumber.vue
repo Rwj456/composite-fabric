@@ -61,7 +61,7 @@ const displayReadonly = computed(() => {
 <style scoped>
 .xxl-number { width: 100%; }
 .xxl-number :deep(.el-input__inner) {
-  font-family: var(--xl-font-mono);
+  font-family: var(--font-mono);
   font-variant-numeric: tabular-nums;
   text-align: right;
 }

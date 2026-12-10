@@ -1,11 +1,11 @@
 <template>
-  <div class="xl-page">
-    <div class="xl-page__header">
+  <div class="page">
+    <div class="page-header">
       <div>
-        <h2 class="xl-page__title">白胚采购</h2>
-        <p class="xl-page__subtitle">采购入库 · 单匹重量 = 总重量 ÷ 匹数，作为分配基数</p>
+        <h2 class="page-title">白胚采购</h2>
+        <p class="page-subtitle">采购入库 · 单匹重量 = 总重量 ÷ 匹数，作为分配基数</p>
       </div>
-      <div class="xl-page__actions">
+      <div class="page-actions">
         <XxlButton v-if="auth.canWrite" type="primary" @click="openCreate">
           <template #icon><Plus /></template>
           新增采购批次
@@ -14,7 +14,7 @@
     </div>
 
     <!-- 库存概览 -->
-    <div class="xl-grid xl-grid--stats">
+    <div class="grid grid-stats">
       <XxlStatCard title="批次总数" :value="inventory.batchCount" unit="批" tone="primary" icon="Files" />
       <XxlStatCard title="累计采购重量" :value="inventory.totalWeight" unit="kg" kind="weight" tone="info" icon="Box" />
       <XxlStatCard title="采购总金额" :value="inventory.totalAmount" unit="元" kind="money" tone="primary" icon="Coin" />
@@ -25,7 +25,7 @@
     </div>
 
     <XxlPanel flush>
-      <div class="toolbar">
+      <div class="table-toolbar">
         <XxlSearchBar v-model="query" :fields="searchFields" :loading="loading" @search="onSearch" @reset="onSearch" />
       </div>
 
@@ -53,7 +53,7 @@
         </template>
         <template #remain="{ row }">
           <span class="remain-inline">
-            <b class="xl-mono">{{ row.remain_roll_count }}</b>
+            <b class="mono">{{ row.remain_roll_count }}</b>
             <span class="muted">/ {{ row.roll_count }} 匹</span>
           </span>
         </template>
@@ -93,7 +93,7 @@
         :loading="detailLoading"
         :pagination="false"
         empty-text="该批次尚未分配"
-        :max-height="280"
+        :max-height="detailAllocations.length > 0 ? 280 : undefined"
       />
     </XxlModal>
   </div>
@@ -294,8 +294,7 @@ onMounted(() => { load(); loadSuppliers(); loadMachines(); });
 </script>
 
 <style scoped>
-.toolbar { padding: var(--xl-space-4) var(--xl-space-5); border-bottom: 1px solid var(--xl-color-border); }
-.mono-code { font-family: var(--xl-font-mono); font-weight: var(--xl-font-weight-medium); }
+.mono-code { font-family: var(--font-mono); font-weight: var(--font-weight-medium); }
 .remain-inline { display: inline-flex; align-items: baseline; gap: 4px; }
-.muted { color: var(--xl-color-text-secondary); font-size: var(--xl-font-size-xs); }
+.muted { color: var(--color-text-secondary); font-size: var(--font-size-xs); }
 </style>

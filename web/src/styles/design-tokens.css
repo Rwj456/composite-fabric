@@ -1,152 +1,203 @@
 /* =============================================================================
- * 复合面料生产管理系统 · 设计令牌 (Design Tokens)
- * 版本: v1.0.0   前缀: --xl-*
- * 三级结构: primitive → semantic → component（业务代码只引用 semantic/component）
+ * 复合面料生产管理系统 · 设计令牌 v2.0
+ * 风格：现代专业 · 清爽精致 · 蓝色系
+ * 特点：柔和渐变 · 玻璃质感 · 微妙阴影 · 流畅动效
  * ============================================================================= */
 
 :root {
-  /* ---------- L0 Primitive（原始值，业务代码禁止直接引用） ---------- */
-  --xl-blue-100: #DBEAFE;
-  --xl-blue-300: #93C5FD;
-  --xl-blue-500: #2563EB;
-  --xl-blue-600: #1D4ED8;
-  --xl-blue-700: #1E40AF;
+  /* ---------- 基础色板 ---------- */
+  /* 蓝色系（主色） */
+  --blue-50: #EFF6FF;
+  --blue-100: #DBEAFE;
+  --blue-200: #BFDBFE;
+  --blue-300: #93C5FD;
+  --blue-400: #60A5FA;
+  --blue-500: #3B82F6;
+  --blue-600: #2563EB;
+  --blue-700: #1D4ED8;
+  --blue-800: #1E40AF;
+  --blue-900: #1E3A8A;
 
-  --xl-green-500: #16A34A;
-  --xl-amber-500: #F59E0B;
-  --xl-red-500:   #DC2626;
-  --xl-sky-500:   #0EA5E9;
+  /* 中性色 */
+  --slate-0: #FFFFFF;
+  --slate-50: #F8FAFC;
+  --slate-100: #F1F5F9;
+  --slate-200: #E2E8F0;
+  --slate-300: #CBD5E1;
+  --slate-400: #94A3B8;
+  --slate-500: #64748B;
+  --slate-600: #475569;
+  --slate-700: #334155;
+  --slate-800: #1E293B;
+  --slate-900: #0F172A;
 
-  --xl-slate-0:   #FFFFFF;
-  --xl-slate-50:  #F8FAFC;
-  --xl-slate-100: #F1F5F9;
-  --xl-slate-200: #E2E8F0;
-  --xl-slate-300: #CBD5E1;
-  --xl-slate-400: #94A3B8;
-  --xl-slate-500: #64748B;
-  --xl-slate-600: #475569;
-  --xl-slate-700: #334155;
-  --xl-slate-800: #1E293B;
-  --xl-slate-900: #0F172A;
+  /* 功能色 */
+  --green-50: #F0FDF4;
+  --green-100: #DCFCE7;
+  --green-500: #22C55E;
+  --green-600: #16A34A;
+  
+  --amber-50: #FFFBEB;
+  --amber-100: #FEF3C7;
+  --amber-500: #F59E0B;
+  --amber-600: #D97706;
+  
+  --red-50: #FEF2F2;
+  --red-100: #FEE2E2;
+  --red-500: #EF4444;
+  --red-600: #DC2626;
+  
+  --cyan-50: #ECFEFF;
+  --cyan-100: #CFFAFE;
+  --cyan-500: #06B6D4;
+  --cyan-600: #0891B2;
 
-  /* ---------- L1 Semantic · 色彩 ---------- */
-  /* 中性 */
-  --xl-color-bg-page:      var(--xl-slate-50);
-  --xl-color-bg-container: var(--xl-slate-0);
-  --xl-color-bg-hover:     var(--xl-slate-100);
-  --xl-color-border:       var(--xl-slate-200);
-  --xl-color-text-primary:   var(--xl-slate-900);
-  --xl-color-text-regular:   var(--xl-slate-700);
-  --xl-color-text-secondary: var(--xl-slate-500);
-  --xl-color-text-disabled:  var(--xl-slate-400);
-  --xl-color-text-inverse:   var(--xl-slate-0);
+  /* ---------- 语义色 ---------- */
+  --color-bg: var(--slate-50);
+  --color-surface: var(--slate-0);
+  --color-surface-hover: var(--slate-100);
+  --color-border: var(--slate-200);
+  --color-border-light: var(--slate-100);
+  
+  --color-text: var(--slate-900);
+  --color-text-secondary: var(--slate-600);
+  --color-text-muted: var(--slate-400);
+  --color-text-inverse: var(--slate-0);
+  
+  --color-primary: var(--blue-500);
+  --color-primary-hover: var(--blue-600);
+  --color-primary-light: var(--blue-50);
+  --color-primary-bg: var(--blue-100);
+  
+  --color-success: var(--green-500);
+  --color-success-bg: var(--green-100);
+  --color-warning: var(--amber-500);
+  --color-warning-bg: var(--amber-100);
+  --color-danger: var(--red-500);
+  --color-danger-bg: var(--red-100);
+  --color-info: var(--cyan-500);
+  --color-info-bg: var(--cyan-100);
 
-  /* 品牌 */
-  --xl-color-primary-100: var(--xl-blue-100);
-  --xl-color-primary-300: var(--xl-blue-300);
-  --xl-color-primary-500: var(--xl-blue-500);
-  --xl-color-primary-600: var(--xl-blue-600);
-  --xl-color-primary-700: var(--xl-blue-700);
+  /* 损耗分档 */
+  --loss-good: var(--green-500);
+  --loss-warn: var(--amber-500);
+  --loss-bad: var(--red-500);
+  --loss-good-bg: var(--green-100);
+  --loss-warn-bg: var(--amber-100);
+  --loss-bad-bg: var(--red-100);
 
-  /* 语义 */
-  --xl-color-success: var(--xl-green-500);
-  --xl-color-warning: var(--xl-amber-500);
-  --xl-color-danger:  var(--xl-red-500);
-  --xl-color-info:    var(--xl-sky-500);
+  /* ---------- 字体 ---------- */
+  --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif;
+  --font-mono: 'JetBrains Mono', 'SF Mono', 'Fira Code', ui-monospace, monospace;
+  
+  --font-size-xs: 12px;
+  --font-size-sm: 13px;
+  --font-size-base: 14px;
+  --font-size-lg: 16px;
+  --font-size-xl: 18px;
+  --font-size-2xl: 22px;
+  --font-size-3xl: 28px;
+  
+  --font-weight-normal: 400;
+  --font-weight-medium: 500;
+  --font-weight-semibold: 600;
+  --font-weight-bold: 700;
+  
+  --line-height-tight: 1.25;
+  --line-height-normal: 1.5;
+  --line-height-relaxed: 1.625;
 
-  /* 业务语义 · 损耗分档 */
-  --xl-loss-good: var(--xl-green-500);
-  --xl-loss-warn: var(--xl-amber-500);
-  --xl-loss-bad:  var(--xl-red-500);
-  --xl-loss-good-bg: #DCFCE7;
-  --xl-loss-warn-bg: #FEF3C7;
-  --xl-loss-bad-bg:  #FEE2E2;
+  /* ---------- 间距（4px 基准） ---------- */
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 20px;
+  --space-6: 24px;
+  --space-8: 32px;
+  --space-10: 40px;
+  --space-12: 48px;
+  --space-16: 64px;
 
-  /* ---------- L1 Semantic · 字体 ---------- */
-  --xl-font-family: -apple-system, BlinkMacSystemFont, "PingFang SC",
-                    "Microsoft YaHei", "Helvetica Neue", Arial, sans-serif;
-  --xl-font-mono:   "SF Mono", "JetBrains Mono", "Roboto Mono", ui-monospace, monospace;
+  /* ---------- 圆角 ---------- */
+  --radius-sm: 6px;
+  --radius-md: 10px;
+  --radius-lg: 14px;
+  --radius-xl: 18px;
+  --radius-full: 9999px;
 
-  --xl-font-size-xs:   12px;
-  --xl-font-size-sm:   13px;
-  --xl-font-size-base: 14px;
-  --xl-font-size-lg:   16px;
-  --xl-font-size-xl:   20px;
-  --xl-font-size-2xl:  24px;
+  /* ---------- 阴影（柔和层次） ---------- */
+  --shadow-xs: 0 1px 2px rgba(15, 23, 42, 0.04);
+  --shadow-sm: 0 2px 4px rgba(15, 23, 42, 0.06), 0 1px 2px rgba(15, 23, 42, 0.04);
+  --shadow-md: 0 4px 8px rgba(15, 23, 42, 0.08), 0 2px 4px rgba(15, 23, 42, 0.04);
+  --shadow-lg: 0 8px 16px rgba(15, 23, 42, 0.10), 0 4px 8px rgba(15, 23, 42, 0.06);
+  --shadow-xl: 0 16px 32px rgba(15, 23, 42, 0.12), 0 8px 16px rgba(15, 23, 42, 0.08);
+  
+  /* 彩色阴影（用于强调） */
+  --shadow-primary: 0 4px 12px rgba(59, 130, 246, 0.15);
+  --shadow-success: 0 4px 12px rgba(34, 197, 94, 0.15);
+  --shadow-warning: 0 4px 12px rgba(245, 158, 11, 0.15);
+  --shadow-danger: 0 4px 12px rgba(239, 68, 68, 0.15);
 
-  --xl-font-weight-regular:  400;
-  --xl-font-weight-medium:   500;
-  --xl-font-weight-semibold: 600;
+  /* ---------- 动效 ---------- */
+  --duration-fast: 150ms;
+  --duration-base: 200ms;
+  --duration-slow: 300ms;
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+  --ease-spring: cubic-bezier(0.34, 1.56, 0.64, 1);
 
-  --xl-line-height-tight: 1.25;
-  --xl-line-height-base:  1.5;
-
-  /* ---------- L1 Semantic · 间距（4px 基准） ---------- */
-  --xl-space-1:  4px;
-  --xl-space-2:  8px;
-  --xl-space-3:  12px;
-  --xl-space-4:  16px;
-  --xl-space-5:  20px;
-  --xl-space-6:  24px;
-  --xl-space-8:  32px;
-  --xl-space-10: 40px;
-  --xl-space-12: 48px;
-
-  /* ---------- L1 Semantic · 圆角 ---------- */
-  --xl-radius-sm:   4px;
-  --xl-radius-md:   8px;
-  --xl-radius-lg:   12px;
-  --xl-radius-full: 999px;
-
-  /* ---------- L1 Semantic · 阴影 ---------- */
-  --xl-shadow-sm: 0 1px 2px rgba(15, 23, 42, 0.06), 0 1px 3px rgba(15, 23, 42, 0.08);
-  --xl-shadow-md: 0 4px 6px rgba(15, 23, 42, 0.06), 0 2px 4px rgba(15, 23, 42, 0.08);
-  --xl-shadow-lg: 0 10px 24px rgba(15, 23, 42, 0.12);
-
-  /* ---------- L1 Semantic · 动效 ---------- */
-  --xl-duration-fast: 150ms;
-  --xl-duration-base: 250ms;
-  --xl-easing-standard: cubic-bezier(0.4, 0, 0.2, 1);
-
-  /* ---------- L2 Component Tokens ---------- */
-  --xl-button-height:      32px;
-  --xl-button-radius:      var(--xl-radius-sm);
-  --xl-button-bg:          var(--xl-color-primary-500);
-  --xl-button-bg-hover:    var(--xl-color-primary-600);
-  --xl-button-bg-active:   var(--xl-color-primary-700);
-
-  --xl-card-radius: var(--xl-radius-md);
-  --xl-card-padding: var(--xl-space-6);
-  --xl-card-shadow: var(--xl-shadow-sm);
-
-  --xl-table-header-bg: var(--xl-color-bg-hover);
-  --xl-table-border:    var(--xl-color-border);
-
-  --xl-input-height: 32px;
-  --xl-input-border: 1px solid var(--xl-color-border);
+  /* ---------- 组件令牌 ---------- */
+  /* 按钮 */
+  --btn-height-sm: 32px;
+  --btn-height-md: 36px;
+  --btn-height-lg: 40px;
+  --btn-radius: var(--radius-sm);
+  
+  /* 卡片 */
+  --card-padding: var(--space-6);
+  --card-radius: var(--radius-lg);
+  --card-shadow: var(--shadow-sm);
+  --card-shadow-hover: var(--shadow-md);
+  
+  /* 表格 */
+  --table-header-bg: var(--slate-50);
+  --table-row-hover: var(--slate-50);
+  --table-border: var(--slate-200);
+  
+  /* 输入框 */
+  --input-height: 36px;
+  --input-radius: var(--radius-sm);
+  --input-border: 1px solid var(--slate-300);
+  --input-border-focus: 1px solid var(--blue-500);
+  --input-shadow-focus: 0 0 0 3px rgba(59, 130, 246, 0.1);
+  
+  /* 侧边栏 */
+  --sidebar-width: 240px;
+  --sidebar-width-collapsed: 72px;
+  --sidebar-bg: var(--slate-0);
+  
+  /* 顶栏 */
+  --header-height: 64px;
+  --header-bg: rgba(255, 255, 255, 0.8);
+  --header-blur: 12px;
 }
 
-/* ---------- Element Plus 变量覆盖（对齐令牌） ---------- */
+/* ---------- Element Plus 变量覆盖 ---------- */
 :root {
-  --el-color-primary: var(--xl-color-primary-500);
-  --el-color-success: var(--xl-color-success);
-  --el-color-warning: var(--xl-color-warning);
-  --el-color-danger:  var(--xl-color-danger);
-  --el-color-info:    var(--xl-color-info);
-  --el-border-color:  var(--xl-color-border);
-  --el-text-color-primary:   var(--xl-color-text-primary);
-  --el-text-color-regular:   var(--xl-color-text-regular);
-  --el-text-color-secondary: var(--xl-color-text-secondary);
-  --el-border-radius-base: var(--xl-radius-sm);
-  --el-font-family: var(--xl-font-family);
+  --el-color-primary: var(--color-primary);
+  --el-color-success: var(--color-success);
+  --el-color-warning: var(--color-warning);
+  --el-color-danger: var(--color-danger);
+  --el-color-info: var(--color-info);
+  --el-border-color: var(--color-border);
+  --el-text-color-primary: var(--color-text);
+  --el-text-color-regular: var(--color-text-secondary);
+  --el-border-radius-base: var(--radius-sm);
+  --el-font-family: var(--font-sans);
+  
+  /* Element Plus 组件微调 */
+  --el-button-font-weight: var(--font-weight-medium);
+  --el-table-header-text-color: var(--color-text-secondary);
+  --el-table-row-hover-bg-color: var(--table-row-hover);
 }
-
-/* ---------- 工具类 ---------- */
-.xl-num {
-  font-family: var(--xl-font-mono);
-  font-variant-numeric: tabular-nums;
-  text-align: right;
-}
-.xl-loss-good { color: var(--xl-loss-good); }
-.xl-loss-warn { color: var(--xl-loss-warn); }
-.xl-loss-bad  { color: var(--xl-loss-bad); }

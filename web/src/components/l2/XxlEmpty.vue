@@ -21,5 +21,8 @@ defineProps({
 </script>
 
 <style scoped>
-.xxl-empty { padding: var(--xl-space-6) 0; }
+.xxl-empty { padding: var(--space-4) 0; }
+.xxl-empty :deep(.el-empty) { padding: 0; }
+.xxl-empty :deep(.el-empty__image) { margin-bottom: var(--space-2); }
+.xxl-empty :deep(.el-empty__description) { margin-top: 0; }
 </style>

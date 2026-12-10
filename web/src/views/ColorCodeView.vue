@@ -1,11 +1,11 @@
 <template>
-  <div class="xl-page">
-    <div class="xl-page__header">
+  <div class="page">
+    <div class="page-header">
       <div>
-        <h2 class="xl-page__title">色号管理</h2>
-        <p class="xl-page__subtitle">色号全局共用 · 支持色号卡批量导入（按 code 幂等 upsert）</p>
+        <h2 class="page-title">色号管理</h2>
+        <p class="page-subtitle">色号全局共用 · 支持色号卡批量导入（按 code 幂等 upsert）</p>
       </div>
-      <div class="xl-page__actions">
+      <div class="page-actions">
         <XxlButton v-if="auth.canWrite" @click="importVisible = true">
           <template #icon><Upload /></template>
           批量导入
@@ -18,7 +18,7 @@
     </div>
 
     <XxlPanel flush>
-      <div class="toolbar">
+      <div class="table-toolbar">
         <XxlSearchBar v-model="query" :fields="searchFields" :loading="loading" @search="onSearch" @reset="onSearch" />
       </div>
 
@@ -125,7 +125,7 @@
           :columns="previewColumns"
           :data="parsed.rows.slice(0, 50)"
           :pagination="false"
-          :max-height="300"
+          :max-height="parsed.rows.length > 0 ? 300 : undefined"
           empty-text="未解析到有效数据（请检查是否包含「色号」列）"
         />
         <p v-if="parsed.rows.length > 50" class="preview-more">
@@ -321,16 +321,16 @@ onMounted(() => { load(); loadCategories(); });
 </script>
 
 <style scoped>
-.toolbar { padding: var(--xl-space-4) var(--xl-space-5); border-bottom: 1px solid var(--xl-color-border); }
-.mono-code { font-family: var(--xl-font-mono); font-weight: var(--xl-font-weight-medium); }
-.muted { color: var(--xl-color-text-disabled); font-size: var(--xl-font-size-xs); }
-.mb { margin-bottom: var(--xl-space-3); }
-.tpl-row { margin-top: var(--xl-space-2); display: flex; justify-content: flex-end; }
-.preview-bar { display: flex; align-items: center; gap: var(--xl-space-3); margin-bottom: var(--xl-space-3); flex-wrap: wrap; }
-.preview-bar__info { font-size: var(--xl-font-size-sm); color: var(--xl-color-text-regular); }
-.preview-bar__info b { font-family: var(--xl-font-mono); color: var(--xl-color-primary-600); }
-.preview-more { margin: var(--xl-space-2) 0 0; font-size: var(--xl-font-size-xs); color: var(--xl-color-text-secondary); }
-.import-result { margin-top: var(--xl-space-3); font-size: var(--xl-font-size-sm); color: var(--xl-color-text-regular); }
-.import-result b { font-family: var(--xl-font-mono); color: var(--xl-color-primary-600); }
-.import-result__err { margin: 2px 0 0; font-size: var(--xl-font-size-xs); color: var(--xl-color-danger); }
+.table-toolbar { padding: var(--space-3) var(--space-4); border-bottom: 1px solid var(--color-border-light); }
+.mono-code { font-family: var(--font-mono); font-weight: var(--font-weight-medium); }
+.muted { color: var(--color-text-muted); font-size: var(--font-size-xs); }
+.mb { margin-bottom: var(--space-3); }
+.tpl-row { margin-top: var(--space-2); display: flex; justify-content: flex-end; }
+.preview-bar { display: flex; align-items: center; gap: var(--space-3); margin-bottom: var(--space-3); flex-wrap: wrap; }
+.preview-bar__info { font-size: var(--font-size-sm); color: var(--color-text-secondary); }
+.preview-bar__info b { font-family: var(--font-mono); color: var(--color-primary-hover); }
+.preview-more { margin: var(--space-2) 0 0; font-size: var(--font-size-xs); color: var(--color-text-secondary); }
+.import-result { margin-top: var(--space-3); font-size: var(--font-size-sm); color: var(--color-text-secondary); }
+.import-result b { font-family: var(--font-mono); color: var(--color-primary-hover); }
+.import-result__err { margin: 2px 0 0; font-size: var(--font-size-xs); color: var(--color-danger); }
 </style>

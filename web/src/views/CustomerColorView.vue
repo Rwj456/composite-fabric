@@ -1,11 +1,11 @@
 <template>
-  <div class="xl-page">
-    <div class="xl-page__header">
+  <div class="page">
+    <div class="page-header">
       <div>
-        <h2 class="xl-page__title">生产单元</h2>
-        <p class="xl-page__subtitle">生产单元 = 客户 + 色号，是白胚分配与损耗核算的基本单位</p>
+        <h2 class="page-title">生产单元</h2>
+        <p class="page-subtitle">生产单元 = 客户 + 色号，是白胚分配与损耗核算的基本单位</p>
       </div>
-      <div class="xl-page__actions">
+      <div class="page-actions">
         <XxlButton v-if="auth.canWrite" type="primary" @click="openCreate">
           <template #icon><Plus /></template>
           挂接生产单元
@@ -16,7 +16,7 @@
     <el-tabs v-model="tab" class="unit-tabs">
       <el-tab-pane label="列表视图" name="list">
         <XxlPanel flush>
-          <div class="toolbar">
+          <div class="table-toolbar">
             <XxlSearchBar v-model="query" :fields="searchFields" :loading="loading" @search="onSearch" @reset="onSearch" />
           </div>
 
@@ -243,10 +243,10 @@ onMounted(() => { load(); loadOptions(); });
 </script>
 
 <style scoped>
-.unit-tabs :deep(.el-tabs__header) { margin-bottom: var(--xl-space-4); }
-.toolbar { padding: var(--xl-space-4) var(--xl-space-5); border-bottom: 1px solid var(--xl-color-border); }
-.strong { font-weight: var(--xl-font-weight-medium); }
-.sep { margin: 0 4px; color: var(--xl-color-text-disabled); }
-.mono-code { font-family: var(--xl-font-mono); }
-.muted { color: var(--xl-color-text-secondary); font-size: var(--xl-font-size-xs); margin-left: 6px; }
+.unit-tabs :deep(.el-tabs__header) { margin-bottom: var(--space-4); }
+.table-toolbar { padding: var(--space-3) var(--space-4); border-bottom: 1px solid var(--color-border-light); }
+.strong { font-weight: var(--font-weight-medium); }
+.sep { margin: 0 4px; color: var(--color-text-muted); }
+.mono-code { font-family: var(--font-mono); }
+.muted { color: var(--color-text-secondary); font-size: var(--font-size-xs); margin-left: 6px; }
 </style>

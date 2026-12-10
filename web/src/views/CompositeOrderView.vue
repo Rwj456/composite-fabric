@@ -1,11 +1,11 @@
 <template>
-  <div class="xl-page">
-    <div class="xl-page__header">
+  <div class="page">
+    <div class="page-header">
       <div>
-        <h2 class="xl-page__title">复合工单</h2>
-        <p class="xl-page__subtitle">面部（摇绒后）+ 底部（扎染后）双投入 · 复合损耗率 = (总投入 − 复合后重量) ÷ 总投入 · 加工费 = 单价(元/m) × 米数</p>
+        <h2 class="page-title">复合工单</h2>
+        <p class="page-subtitle">面部（摇绒后）+ 底部（扎染后）双投入 · 复合损耗率 = (总投入 − 复合后重量) ÷ 总投入 · 加工费 = 单价(元/m) × 米数</p>
       </div>
-      <div class="xl-page__actions">
+      <div class="page-actions">
         <XxlButton v-if="auth.canWrite" type="primary" @click="openCreate">
           <template #icon><Plus /></template>
           开复合工单
@@ -21,7 +21,7 @@
     </XxlPanel>
 
     <XxlPanel flush>
-      <div class="toolbar">
+      <div class="table-toolbar">
         <XxlSearchBar v-model="query" :fields="searchFields" :loading="loading" @search="onSearch" @reset="onSearch" />
       </div>
 
@@ -160,7 +160,7 @@
         :loading="ship.loading"
         :pagination="false"
         empty-text="尚未装车"
-        :max-height="200"
+        :max-height="ship.list.length > 0 ? 200 : undefined"
         class="mb"
       >
         <template #actions="{ row }">
@@ -518,10 +518,10 @@ onMounted(() => { load(); loadSuppliers(); });
 </script>
 
 <style scoped>
-.toolbar { padding: var(--xl-space-4) var(--xl-space-5); border-bottom: 1px solid var(--xl-color-border); }
-.flow-wrap { padding: var(--xl-space-4) var(--xl-space-5); }
-.strong { font-weight: var(--xl-font-weight-medium); }
-.sep { margin: 0 4px; color: var(--xl-color-text-disabled); }
-.mono-code { font-family: var(--xl-font-mono); }
-.mb { margin-bottom: var(--xl-space-4); }
+.table-toolbar { padding: var(--space-3) var(--space-4); border-bottom: 1px solid var(--color-border-light); }
+.flow-wrap { padding: var(--space-4) var(--space-5); }
+.strong { font-weight: var(--font-weight-medium); }
+.sep { margin: 0 4px; color: var(--color-text-muted); }
+.mono-code { font-family: var(--font-mono); }
+.mb { margin-bottom: var(--space-4); }
 </style>

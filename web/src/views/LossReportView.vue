@@ -1,11 +1,11 @@
 <template>
-  <div class="xl-page">
-    <div class="xl-page__header">
+  <div class="page">
+    <div class="page-header">
       <div>
-        <h2 class="xl-page__title">损耗报表</h2>
-        <p class="xl-page__subtitle">摇绒损耗率 = (面部白胚 − 摇绒后) ÷ 面部白胚 · 复合损耗率 = (面/底总投入 − 复合后) ÷ 总投入（扎染不计算损耗）</p>
+        <h2 class="page-title">损耗报表</h2>
+        <p class="page-subtitle">摇绒损耗率 = (面部白胚 − 摇绒后) ÷ 面部白胚 · 复合损耗率 = (面/底总投入 − 复合后) ÷ 总投入（扎染不计算损耗）</p>
       </div>
-      <div class="xl-page__actions">
+      <div class="page-actions">
         <XxlButton :loading="loading" @click="load">
           <template #icon><Refresh /></template>
           刷新
@@ -18,7 +18,7 @@
     </div>
 
     <!-- 汇总卡 -->
-    <div class="xl-grid xl-grid--stats">
+    <div class="grid grid-stats">
       <XxlStatCard title="生产单元数" :value="summary.unitCount" unit="个" tone="primary" icon="Grid" />
       <XxlStatCard title="白胚总重量" :value="summary.totalGreyWeight" unit="kg" kind="weight" tone="info" icon="Box" />
       <XxlStatCard title="摇绒后总重量" :value="summary.totalBrushWeight" unit="kg" kind="weight" tone="success" icon="CircleCheck" />
@@ -42,13 +42,13 @@
         :sub="`复合后总重 ${fmtWeight(summary.totalCompositeWeight)} kg`"
       />
     </div>
-    <div class="xl-grid xl-grid--stats" style="margin-top: 0;">
+    <div class="grid grid-stats" style="margin-top: 0;">
       <XxlStatCard title="底部白胚总重量" :value="summary.totalBottomGreyWeight" unit="kg" kind="weight" tone="info" icon="Box" />
       <XxlStatCard title="扎染后总重量" :value="summary.totalTiedyeOutputWeight" unit="kg" kind="weight" tone="success" icon="Opportunity" />
     </div>
 
     <XxlPanel flush>
-      <div class="toolbar">
+      <div class="table-toolbar">
         <XxlSearchBar v-model="query" :fields="searchFields" :loading="loading" @search="onSearch" @reset="onSearch">
           <template #actions>
             <XxlTag :content="currentGroupLabel" type="info" />
@@ -204,6 +204,6 @@ onMounted(() => { load(); loadOptions(); });
 </script>
 
 <style scoped>
-.toolbar { padding: var(--xl-space-4) var(--xl-space-5); border-bottom: 1px solid var(--xl-color-border); }
-.table-wrap { padding: var(--xl-space-4) var(--xl-space-5); }
+.table-toolbar { padding: var(--space-3) var(--space-4); border-bottom: 1px solid var(--color-border-light); }
+.table-wrap { padding: var(--space-4) var(--space-5); }
 </style>

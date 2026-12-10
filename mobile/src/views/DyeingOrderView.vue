@@ -154,7 +154,7 @@ const statusColumns = [
   { text: '印染中', value: 1 },
   { text: '已印染', value: 2 },
 ];
-const statusLabel = computed(() => STATUS_MAP[form.status] || '—');
+const statusLabel = computed(() => STATUS_TEXT.dyeing[form.status] || '—');
 
 function onUnitConfirm({ selectedOptions }) {
   form.customer_color_id = selectedOptions[0]?.value ?? null;

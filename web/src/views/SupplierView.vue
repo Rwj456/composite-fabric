@@ -1,11 +1,11 @@
 <template>
-  <div class="xl-page">
-    <div class="xl-page__header">
+  <div class="page">
+    <div class="page-header">
       <div>
-        <h2 class="xl-page__title">供应商管理</h2>
-        <p class="xl-page__subtitle">供应商档案 · 按类型区分（白胚/印染/摇粒/扎染/复合…），各业务下拉按类型取用</p>
+        <h2 class="page-title">供应商管理</h2>
+        <p class="page-subtitle">供应商档案 · 按类型区分（白胚/印染/摇粒/扎染/复合…），各业务下拉按类型取用</p>
       </div>
-      <div class="xl-page__actions">
+      <div class="page-actions">
         <XxlButton v-if="tab === 'suppliers' && auth.canWrite" type="primary" @click="openCreate">
           <template #icon><Plus /></template>
           新增供应商
@@ -21,7 +21,7 @@
       <!-- 供应商档案 -->
       <el-tab-pane label="供应商档案" name="suppliers">
         <XxlPanel flush>
-          <div class="toolbar">
+          <div class="table-toolbar">
             <XxlSearchBar
               v-model="query"
               :fields="searchFields"
@@ -366,14 +366,13 @@ onMounted(() => { load(); loadTypes(); });
 </script>
 
 <style scoped>
-.supplier-tabs :deep(.el-tabs__header) { margin-bottom: var(--xl-space-4); }
-.toolbar { padding: var(--xl-space-4) var(--xl-space-5); border-bottom: 1px solid var(--xl-color-border); }
-.strong { font-weight: var(--xl-font-weight-medium); }
+.supplier-tabs :deep(.el-tabs__header) { margin-bottom: var(--space-4); }
+.strong { font-weight: var(--font-weight-medium); }
 .ml { margin-left: 6px; }
 .type-hint {
-  padding: var(--xl-space-3) var(--xl-space-5);
-  font-size: var(--xl-font-size-sm);
-  color: var(--xl-color-text-secondary);
-  border-bottom: 1px solid var(--xl-color-border);
+  padding: var(--space-3) var(--space-5);
+  font-size: var(--font-size-sm);
+  color: var(--color-text-secondary);
+  border-bottom: 1px solid var(--color-border);
 }
 </style>

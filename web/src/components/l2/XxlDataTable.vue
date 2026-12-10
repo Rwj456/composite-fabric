@@ -81,6 +81,7 @@
         :current-page="page"
         :page-size="pageSize"
         :page-sizes="[10, 20, 50, 100]"
+        style="justify-content: flex-end;"
         @update:current-page="$emit('update:page', $event)"
         @update:page-size="$emit('update:pageSize', $event)"
         @current-change="$emit('page-change', $event)"
@@ -139,11 +140,11 @@ function formatCell(row, col) {
 </script>
 
 <style scoped>
-.xxl-table { display: flex; flex-direction: column; gap: var(--xl-space-3); }
+.xxl-table { display: flex; flex-direction: column; gap: var(--space-3); }
 .xxl-table__inner :deep(.el-table__header th) {
-  background: var(--xl-table-header-bg);
-  color: var(--xl-color-text-regular);
-  font-weight: var(--xl-font-weight-medium);
+  background: var(--table-header-bg);
+  color: var(--color-text-secondary);
+  font-weight: var(--font-weight-medium);
 }
 .xxl-table__pager { display: flex; justify-content: flex-end; }
 </style>

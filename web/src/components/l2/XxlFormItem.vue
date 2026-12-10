@@ -28,6 +28,6 @@ defineProps({
 </script>
 
 <style scoped>
-.xxl-form-item { margin-bottom: var(--xl-space-4); }
-.xxl-form-item__hint { margin-left: 4px; color: var(--xl-color-text-secondary); cursor: help; }
+.xxl-form-item { margin-bottom: var(--space-4); }
+.xxl-form-item__hint { margin-left: 4px; color: var(--color-text-secondary); cursor: help; }
 </style>

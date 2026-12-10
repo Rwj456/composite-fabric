@@ -1,128 +1,146 @@
 <template>
-  <div class="xl-page">
-    <div class="xl-page__header">
+  <div class="page">
+    <div class="page-header">
       <div>
-        <h2 class="xl-page__title">生产看板</h2>
-        <p class="xl-page__subtitle">在制单元 · 白胚库存 · 待完成工单 · 损耗概览</p>
+        <h2 class="page-title">生产看板</h2>
+        <p class="page-subtitle">在制单元 · 白胚库存 · 待完成工单 · 损耗概览</p>
       </div>
-      <div class="xl-page__actions">
-        <XxlButton :loading="loading" @click="load">
-          <template #icon><Refresh /></template>
+      <div class="page-actions">
+        <button class="btn btn-secondary" @click="load">
+          <el-icon><Refresh /></el-icon>
           刷新
-        </XxlButton>
+        </button>
       </div>
     </div>
 
-    <!-- 统计卡 -->
-    <div class="xl-grid xl-grid--stats">
-      <XxlStatCard
-        title="在制生产单元"
-        :value="units.total"
-        unit="个"
-        tone="primary"
-        icon="Grid"
-        clickable
-        :sub="`待生产 ${units.pending} · 生产中 ${units.inProgress} · 已完成 ${units.done}`"
-        @click="$router.push({ name: 'customer-colors' })"
-      />
-      <XxlStatCard
-        title="本月损耗率"
-        :value="loss.monthLossRate"
-        kind="percent"
-        :tone="toneOf(loss.monthLossLevel)"
-        :level="loss.monthLossLevel"
-        icon="TrendCharts"
-        :sub="monthLossSub"
-        clickable
-        @click="$router.push({ name: 'loss-report' })"
-      />
-      <XxlStatCard
-        title="白胚库存"
-        :value="inventory.remainWeight"
-        unit="kg"
-        kind="weight"
-        tone="info"
-        icon="Box"
-        clickable
-        :sub="`剩余 ${inventory.remainRolls} 匹 / 累计 ${inventory.totalRolls} 匹`"
-        @click="$router.push({ name: 'grey-batches' })"
-      />
-      <XxlStatCard
-        title="待完成工单"
-        :value="pendingOrders.total"
-        unit="张"
-        tone="warning"
-        icon="Tickets"
-        :sub="`印染 ${pendingOrders.dyeing} · 摇绒 ${pendingOrders.brushing}`"
-      />
+    <!-- 统计卡片 -->
+    <div class="grid grid-stats">
+      <div 
+        v-for="stat in stats" 
+        :key="stat.label"
+        class="stat-card"
+        :class="[`tone-${stat.tone}`, { clickable: stat.clickable }]"
+        @click="stat.clickable && $router.push(stat.route)"
+      >
+        <div class="stat-card-header">
+          <span class="stat-card-label">{{ stat.label }}</span>
+          <div class="stat-card-icon">
+            <el-icon><component :is="stat.icon" /></el-icon>
+          </div>
+        </div>
+        <div class="stat-card-value">
+          {{ stat.value }}
+          <small v-if="stat.unit">{{ stat.unit }}</small>
+        </div>
+        <div v-if="stat.sub" class="stat-card-sub">
+          {{ stat.sub }}
+        </div>
+      </div>
     </div>
 
-    <!-- 损耗分布 + 累计 -->
-    <div class="xl-grid xl-grid--2">
-      <XxlPanel title="损耗分档分布" subtitle="按生产单元统计（全站统一口径）">
-        <div class="dist">
-          <div class="dist__item is-good">
-            <div class="dist__num">{{ loss.distribution.good }}</div>
-            <div class="dist__label">≤ 5% 正常</div>
-          </div>
-          <div class="dist__item is-warn">
-            <div class="dist__num">{{ loss.distribution.warn }}</div>
-            <div class="dist__label">5% ~ 10% 偏高</div>
-          </div>
-          <div class="dist__item is-bad">
-            <div class="dist__num">{{ loss.distribution.bad }}</div>
-            <div class="dist__label">&gt; 10% 异常</div>
-          </div>
-          <div class="dist__item is-total">
-            <div class="dist__num">{{ allUnitsCount }}</div>
-            <div class="dist__label">生产单元总数</div>
+    <!-- 损耗分布 + 最近工单 -->
+    <div class="grid grid-2">
+      <!-- 损耗分布卡片 -->
+      <div class="card">
+        <div class="card-header">
+          <div>
+            <h3 class="card-title">损耗分档分布</h3>
+            <p class="card-subtitle">按生产单元统计（全站统一口径）</p>
           </div>
         </div>
-        <XxlDivider label="累计口径" />
-        <div class="cum">
-          <span>累计损耗率</span>
-          <XxlNumCell :value="loss.allLossRate" kind="percent" :level="loss.allLossLevel" />
+        
+        <div class="dist-grid">
+          <div class="dist-item good">
+            <div class="dist-num">{{ loss.distribution.good }}</div>
+            <div class="dist-label">≤ 5% 正常</div>
+          </div>
+          <div class="dist-item warn">
+            <div class="dist-num">{{ loss.distribution.warn }}</div>
+            <div class="dist-label">5% ~ 10% 偏高</div>
+          </div>
+          <div class="dist-item bad">
+            <div class="dist-num">{{ loss.distribution.bad }}</div>
+            <div class="dist-label">&gt; 10% 异常</div>
+          </div>
+          <div class="dist-item total">
+            <div class="dist-num">{{ allUnitsCount }}</div>
+            <div class="dist-label">生产单元总数</div>
+          </div>
         </div>
-        <div class="cum">
-          <span>白胚累计投入</span>
-          <XxlNumCell :value="inventory.totalWeight" kind="weight" suffix=" kg" />
-        </div>
-        <div class="cum">
-          <span>已分配重量</span>
-          <XxlNumCell :value="inventory.allocatedWeight" kind="weight" suffix=" kg" />
-        </div>
-      </XxlPanel>
 
-      <XxlPanel title="最近工单动态" subtitle="印染 / 摇绒 各取最近 5 条">
+        <div class="divider">
+          <span class="divider-text">累计口径</span>
+        </div>
+
+        <div class="cum-row">
+          <span class="cum-label">累计损耗率</span>
+          <span class="cum-value" :class="`loss-text-${loss.allLossLevel}`">
+            {{ fmtPercent(loss.allLossRate) }}
+          </span>
+        </div>
+        <div class="cum-row">
+          <span class="cum-label">白胚累计投入</span>
+          <span class="cum-value mono">{{ fmtWeight(inventory.totalWeight) }} kg</span>
+        </div>
+        <div class="cum-row">
+          <span class="cum-label">已分配重量</span>
+          <span class="cum-value mono">{{ fmtWeight(inventory.allocatedWeight) }} kg</span>
+        </div>
+      </div>
+
+      <!-- 最近工单卡片 -->
+      <div class="card">
+        <div class="card-header">
+          <div>
+            <h3 class="card-title">最近工单动态</h3>
+            <p class="card-subtitle">印染 / 摇绒 各取最近 5 条</p>
+          </div>
+        </div>
+
         <el-tabs v-model="recentTab" class="recent-tabs">
           <el-tab-pane label="印染工单" name="dyeing">
-            <XxlDataTable
-              :columns="dyeingColumns"
-              :data="recent.dyeingOrders"
-              :pagination="false"
-              empty-text="暂无印染工单"
-              :max-height="300"
-            >
-              <template #status="{ row }">
-                <XxlTag :content="DYE_STATUS[row.status] || '—'" :type="DYE_TAG[row.status] || 'info'" />
-              </template>
-            </XxlDataTable>
+            <div class="order-list">
+              <div v-if="recent.dyeingOrders.length === 0" class="empty-state">
+                暂无印染工单
+              </div>
+              <div 
+                v-for="order in recent.dyeingOrders" 
+                :key="order.id"
+                class="order-item"
+              >
+                <div class="order-info">
+                  <div class="order-no mono">{{ order.order_no }}</div>
+                  <div class="order-meta">{{ order.customer_name }} · {{ order.color_code }}</div>
+                </div>
+                <el-tag :type="DYE_TAG[order.status]" size="small" effect="light">
+                  {{ DYE_STATUS[order.status] }}
+                </el-tag>
+              </div>
+            </div>
           </el-tab-pane>
+          
           <el-tab-pane label="摇绒工单" name="brushing">
-            <XxlDataTable
-              :columns="brushingColumns"
-              :data="recent.brushingOrders"
-              :pagination="false"
-              empty-text="暂无摇绒工单"
-              :max-height="300"
-            >
-              <template #status="{ row }">
-                <XxlTag :content="BRUSH_STATUS[row.status] || '—'" :type="BRUSH_TAG[row.status] || 'info'" />
-              </template>
-            </XxlDataTable>
+            <div class="order-list">
+              <div v-if="recent.brushingOrders.length === 0" class="empty-state">
+                暂无摇绒工单
+              </div>
+              <div 
+                v-for="order in recent.brushingOrders" 
+                :key="order.id"
+                class="order-item"
+              >
+                <div class="order-info">
+                  <div class="order-no mono">{{ order.order_no }}</div>
+                  <div class="order-meta">{{ order.customer_name }} · {{ order.color_code }}</div>
+                </div>
+                <el-tag :type="BRUSH_TAG[order.status]" size="small" effect="light">
+                  {{ BRUSH_STATUS[order.status] }}
+                </el-tag>
+              </div>
+            </div>
           </el-tab-pane>
         </el-tabs>
-      </XxlPanel>
+      </div>
     </div>
   </div>
 </template>
@@ -130,13 +148,9 @@
 <script setup>
 import { ref, reactive, computed, onMounted } from 'vue';
 import { Refresh } from '@element-plus/icons-vue';
-import {
-  XxlStatCard, XxlPanel, XxlButton, XxlDataTable, XxlNumCell, XxlDivider, XxlTag,
-} from '@/components/index.js';
 import { dashboardApi } from '@composite-fabric/api';
-import { fmtPercent } from '@/utils/format.js';
+import { fmtPercent, fmtWeight } from '@/utils/format.js';
 
-/** 看板最近工单的状态文案（后端 summary 只给 status 数字） */
 const DYE_STATUS = { 0: '待印染', 1: '印染中', 2: '已印染' };
 const DYE_TAG = { 0: 'warning', 1: 'warning', 2: 'success' };
 const BRUSH_STATUS = { 0: '待摇绒', 1: '摇绒中', 2: '已完成' };
@@ -158,28 +172,51 @@ const loss = reactive({
 const recent = reactive({ dyeingOrders: [], brushingOrders: [] });
 
 const allUnitsCount = computed(() => loss.distribution.good + loss.distribution.warn + loss.distribution.bad);
-const monthLossSub = computed(() =>
-  loss.monthLossRate === null ? '本月暂无完成摇绒' : `累计 ${fmtPercent(loss.allLossRate)}`
-);
+
+const stats = computed(() => [
+  {
+    label: '在制生产单元',
+    value: units.total,
+    unit: '个',
+    tone: 'primary',
+    icon: 'Grid',
+    sub: `待生产 ${units.pending} · 生产中 ${units.inProgress} · 已完成 ${units.done}`,
+    clickable: true,
+    route: { name: 'customer-colors' },
+  },
+  {
+    label: '本月损耗率',
+    value: loss.monthLossRate,
+    kind: 'percent',
+    tone: toneOf(loss.monthLossLevel),
+    icon: 'TrendCharts',
+    sub: loss.monthLossRate === null ? '本月暂无完成摇绒' : `累计 ${fmtPercent(loss.allLossRate)}`,
+    clickable: true,
+    route: { name: 'loss-report' },
+  },
+  {
+    label: '白胚库存',
+    value: inventory.remainWeight,
+    unit: 'kg',
+    kind: 'weight',
+    tone: 'info',
+    icon: 'Box',
+    sub: `剩余 ${inventory.remainRolls} 匹 / 累计 ${inventory.totalRolls} 匹`,
+    clickable: true,
+    route: { name: 'grey-batches' },
+  },
+  {
+    label: '待完成工单',
+    value: pendingOrders.total,
+    unit: '张',
+    tone: 'warning',
+    icon: 'Tickets',
+    sub: `印染 ${pendingOrders.dyeing} · 摇绒 ${pendingOrders.brushing}`,
+  },
+]);
 
 const TONE = { good: 'success', warn: 'warning', bad: 'danger', none: 'default' };
 const toneOf = (lv) => TONE[lv] || 'default';
-
-const dyeingColumns = [
-  { prop: 'order_no', label: '工单号', minWidth: 150 },
-  { prop: 'customer_name', label: '客户', minWidth: 100 },
-  { prop: 'color_code', label: '色号', width: 90 },
-  { prop: 'input_weight', label: '投入(kg)', width: 110, num: true },
-  { prop: 'status', label: '状态', width: 90 },
-];
-
-const brushingColumns = [
-  { prop: 'order_no', label: '工单号', minWidth: 150 },
-  { prop: 'customer_name', label: '客户', minWidth: 100 },
-  { prop: 'color_code', label: '色号', width: 90 },
-  { prop: 'loss_rate', label: '损耗率', width: 100, num: true, kind: 'percent' },
-  { prop: 'status', label: '状态', width: 90 },
-];
 
 async function load() {
   loading.value = true;
@@ -199,23 +236,175 @@ onMounted(load);
 </script>
 
 <style scoped>
-.dist { display: grid; grid-template-columns: repeat(4, 1fr); gap: var(--xl-space-3); }
-.dist__item {
-  border-radius: var(--xl-radius-md); padding: var(--xl-space-3);
-  text-align: center; border: 1px solid transparent;
+/* 损耗分布网格 */
+.dist-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: var(--space-3);
+  margin-bottom: var(--space-4);
 }
-.dist__item.is-good { background: var(--xl-loss-good-bg); }
-.dist__item.is-warn { background: var(--xl-loss-warn-bg); }
-.dist__item.is-bad { background: var(--xl-loss-bad-bg); }
-.dist__item.is-total { background: var(--xl-color-bg-hover); }
-.dist__num { font-family: var(--xl-font-mono); font-size: var(--xl-font-size-2xl); font-weight: var(--xl-font-weight-semibold); }
-.dist__item.is-good .dist__num { color: var(--xl-loss-good); }
-.dist__item.is-warn .dist__num { color: var(--xl-loss-warn); }
-.dist__item.is-bad .dist__num { color: var(--xl-loss-bad); }
-.dist__label { font-size: var(--xl-font-size-xs); color: var(--xl-color-text-secondary); margin-top: 2px; }
 
-.cum { display: flex; align-items: center; justify-content: space-between; padding: var(--xl-space-1) 0; font-size: var(--xl-font-size-sm); }
-.cum > span:first-child { color: var(--xl-color-text-secondary); }
+.dist-item {
+  border-radius: var(--radius-md);
+  padding: var(--space-4);
+  text-align: center;
+  transition: transform var(--duration-fast);
+}
 
-.recent-tabs :deep(.el-tabs__header) { margin-bottom: var(--xl-space-3); }
+.dist-item:hover {
+  transform: scale(1.05);
+}
+
+.dist-item.good { background: var(--loss-good-bg); }
+.dist-item.warn { background: var(--loss-warn-bg); }
+.dist-item.bad { background: var(--loss-bad-bg); }
+.dist-item.total { background: var(--slate-100); }
+
+.dist-num {
+  font-family: var(--font-mono);
+  font-size: var(--font-size-2xl);
+  font-weight: var(--font-weight-bold);
+  margin-bottom: var(--space-1);
+}
+
+.dist-item.good .dist-num { color: var(--loss-good); }
+.dist-item.warn .dist-num { color: var(--loss-warn); }
+.dist-item.bad .dist-num { color: var(--loss-bad); }
+.dist-item.total .dist-num { color: var(--color-text); }
+
+.dist-label {
+  font-size: var(--font-size-xs);
+  color: var(--color-text-secondary);
+}
+
+/* 分割线 */
+.divider {
+  position: relative;
+  text-align: center;
+  margin: var(--space-4) 0;
+}
+
+.divider::before {
+  content: '';
+  position: absolute;
+  top: 50%;
+  left: 0;
+  right: 0;
+  height: 1px;
+  background: var(--color-border);
+}
+
+.divider-text {
+  position: relative;
+  display: inline-block;
+  padding: 0 var(--space-3);
+  background: var(--color-surface);
+  font-size: var(--font-size-xs);
+  color: var(--color-text-muted);
+  font-weight: var(--font-weight-medium);
+}
+
+/* 累计行 */
+.cum-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: var(--space-2) 0;
+  font-size: var(--font-size-sm);
+  border-bottom: 1px solid var(--color-border-light);
+}
+
+.cum-row:last-child {
+  border-bottom: none;
+}
+
+.cum-label {
+  color: var(--color-text-secondary);
+}
+
+.cum-value {
+  font-weight: var(--font-weight-medium);
+}
+
+.loss-text-good { color: var(--loss-good); }
+.loss-text-warn { color: var(--loss-warn); }
+.loss-text-bad { color: var(--loss-bad); }
+.loss-text-none { color: var(--color-text-muted); }
+
+/* 工单列表 */
+.recent-tabs :deep(.el-tabs__header) {
+  margin-bottom: var(--space-4);
+}
+
+.order-list {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  max-height: 300px;
+  overflow-y: auto;
+}
+
+.order-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: var(--space-3);
+  border-radius: var(--radius-sm);
+  background: var(--slate-50);
+  transition: all var(--duration-fast);
+}
+
+.order-item:hover {
+  background: var(--slate-100);
+  transform: translateX(4px);
+}
+
+.order-info {
+  flex: 1;
+  min-width: 0;
+}
+
+.order-no {
+  font-size: var(--font-size-sm);
+  font-weight: var(--font-weight-medium);
+  color: var(--color-text);
+  margin-bottom: 2px;
+}
+
+.order-meta {
+  font-size: var(--font-size-xs);
+  color: var(--color-text-muted);
+}
+
+.empty-state {
+  text-align: center;
+  padding: var(--space-8);
+  color: var(--color-text-muted);
+  font-size: var(--font-size-sm);
+}
+
+/* 按钮样式 */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  padding: var(--space-2) var(--space-4);
+  border: none;
+  border-radius: var(--radius-sm);
+  font-size: var(--font-size-sm);
+  font-weight: var(--font-weight-medium);
+  cursor: pointer;
+  transition: all var(--duration-fast);
+}
+
+.btn-secondary {
+  background: var(--color-surface);
+  color: var(--color-text);
+  border: 1px solid var(--color-border);
+}
+
+.btn-secondary:hover {
+  background: var(--color-surface-hover);
+  border-color: var(--slate-300);
+}
 </style>

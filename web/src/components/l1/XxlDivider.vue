@@ -9,7 +9,7 @@
 <script setup>
 /**
  * XxlDivider · L1 分隔线
- * 轻量封装，统一颜色为 --xl-color-border。
+ * 轻量封装，统一颜色为 --color-border。
  */
 defineProps({
   direction: { type: String, default: 'horizontal' },  // horizontal | vertical
@@ -19,21 +19,21 @@ defineProps({
 </script>
 
 <style scoped>
-.xxl-divider__text { font-size: var(--xl-font-size-sm); color: var(--xl-color-text-secondary); }
+.xxl-divider__text { font-size: var(--font-size-sm); color: var(--color-text-secondary); }
 .xxl-divider.is-horizontal {
-  display: flex; align-items: center; gap: var(--xl-space-3);
-  margin: var(--xl-space-4) 0; color: var(--xl-color-border);
+  display: flex; align-items: center; gap: var(--space-3);
+  margin: var(--space-4) 0; color: var(--color-border);
 }
 .xxl-divider.is-horizontal::before,
 .xxl-divider.is-horizontal::after {
-  content: ''; flex: 1; height: 1px; background: var(--xl-color-border);
+  content: ''; flex: 1; height: 1px; background: var(--color-border);
 }
 .xxl-divider.is-horizontal.is-dashed::before,
 .xxl-divider.is-horizontal.is-dashed::after {
-  background: repeating-linear-gradient(90deg, var(--xl-color-border) 0 4px, transparent 4px 8px);
+  background: repeating-linear-gradient(90deg, var(--color-border) 0 4px, transparent 4px 8px);
 }
 .xxl-divider.is-vertical {
-  display: inline-block; width: 1px; height: 1em; margin: 0 var(--xl-space-2);
-  background: var(--xl-color-border); vertical-align: middle;
+  display: inline-block; width: 1px; height: 1em; margin: 0 var(--space-2);
+  background: var(--color-border); vertical-align: middle;
 }
 </style>

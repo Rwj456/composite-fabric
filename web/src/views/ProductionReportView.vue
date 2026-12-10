@@ -1,11 +1,11 @@
 <template>
-  <div class="xl-page">
-    <div class="xl-page__header">
+  <div class="page">
+    <div class="page-header">
       <div>
-        <h2 class="xl-page__title">产量报表</h2>
-        <p class="xl-page__subtitle">按生产单元汇总白胚投入、摇绒产出与加工费</p>
+        <h2 class="page-title">产量报表</h2>
+        <p class="page-subtitle">按生产单元汇总白胚投入、摇绒产出与加工费</p>
       </div>
-      <div class="xl-page__actions">
+      <div class="page-actions">
         <XxlButton :loading="loading" @click="load">
           <template #icon><Refresh /></template>
           刷新
@@ -13,7 +13,7 @@
       </div>
     </div>
 
-    <div class="xl-grid xl-grid--stats">
+    <div class="grid grid-stats">
       <XxlStatCard title="生产单元数" :value="summary.unitCount" unit="个" tone="primary" icon="Grid" />
       <XxlStatCard title="白胚投入" :value="summary.totalGreyWeight" unit="kg" kind="weight" tone="info" icon="Box" />
       <XxlStatCard title="摇绒产出" :value="summary.totalBrushWeight" unit="kg" kind="weight" tone="success" icon="CircleCheck" />
@@ -21,7 +21,7 @@
     </div>
 
     <XxlPanel flush>
-      <div class="toolbar">
+      <div class="table-toolbar">
         <XxlSearchBar v-model="query" :fields="searchFields" :loading="loading" @search="onSearch" @reset="onSearch" />
       </div>
 
@@ -148,9 +148,9 @@ onMounted(() => { load(); loadOptions(); });
 </script>
 
 <style scoped>
-.toolbar { padding: var(--xl-space-4) var(--xl-space-5); border-bottom: 1px solid var(--xl-color-border); }
-.table-wrap { padding: var(--xl-space-4) var(--xl-space-5); }
-.strong { font-weight: var(--xl-font-weight-medium); }
-.sep { margin: 0 4px; color: var(--xl-color-text-disabled); }
-.mono-code { font-family: var(--xl-font-mono); }
+.table-toolbar { padding: var(--space-3) var(--space-4); border-bottom: 1px solid var(--color-border-light); }
+.table-wrap { padding: var(--space-4) var(--space-5); }
+.strong { font-weight: var(--font-weight-medium); }
+.sep { margin: 0 4px; color: var(--color-text-muted); }
+.mono-code { font-family: var(--font-mono); }
 </style>

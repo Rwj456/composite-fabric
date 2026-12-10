@@ -1,11 +1,11 @@
 <template>
-  <div class="xl-page">
-    <div class="xl-page__header">
+  <div class="page">
+    <div class="page-header">
       <div>
-        <h2 class="xl-page__title">机台管理</h2>
-        <p class="xl-page__subtitle">白胚来源机台字典 · 列表直接汇总各机台的批次数/匹数/重量/金额，用于对比产出</p>
+        <h2 class="page-title">机台管理</h2>
+        <p class="page-subtitle">白胚来源机台字典 · 列表直接汇总各机台的批次数/匹数/重量/金额，用于对比产出</p>
       </div>
-      <div class="xl-page__actions">
+      <div class="page-actions">
         <XxlButton v-if="auth.canWrite" type="primary" @click="openCreate">
           <template #icon><Plus /></template>
           新增机台
@@ -27,16 +27,16 @@
           <XxlTag v-if="row.unassigned" content="未指定" type="info" class="ml" />
         </template>
         <template #batch_count="{ row }">
-          <span class="xl-mono">{{ row.batch_count }}</span>
+          <span class="mono">{{ row.batch_count }}</span>
         </template>
         <template #total_rolls="{ row }">
-          <span class="xl-mono">{{ row.total_rolls }}</span>
+          <span class="mono">{{ row.total_rolls }}</span>
         </template>
         <template #total_weight="{ row }">
-          <span class="xl-mono">{{ fmtWeight(row.total_weight) }}</span>
+          <span class="mono">{{ fmtWeight(row.total_weight) }}</span>
         </template>
         <template #total_amount="{ row }">
-          <span class="xl-mono">{{ fmtMoney(row.total_amount) }}</span>
+          <span class="mono">{{ fmtMoney(row.total_amount) }}</span>
         </template>
         <template #status="{ row }">
           <XxlTag
@@ -170,7 +170,7 @@ onMounted(load);
 </script>
 
 <style scoped>
-.strong { font-weight: var(--xl-font-weight-medium); }
-.muted { color: var(--xl-color-text-secondary); font-size: var(--xl-font-size-sm); }
+.strong { font-weight: var(--font-weight-medium); }
+.muted { color: var(--color-text-secondary); font-size: var(--font-size-sm); }
 .ml { margin-left: 6px; }
 </style>

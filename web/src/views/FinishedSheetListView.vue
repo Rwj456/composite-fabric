@@ -1,11 +1,11 @@
 <template>
-  <div class="xl-page">
-    <div class="xl-page__header">
+  <div class="page">
+    <div class="page-header">
       <div>
-        <h2 class="xl-page__title">成品细码单</h2>
-        <p class="xl-page__subtitle">卷号级录入校核 · 自动查错 · 按发货客户区分 · 导出定稿版</p>
+        <h2 class="page-title">成品细码单</h2>
+        <p class="page-subtitle">卷号级录入校核 · 自动查错 · 按发货客户区分 · 导出定稿版</p>
       </div>
-      <div class="xl-page__actions">
+      <div class="page-actions">
         <XxlButton v-if="auth.canWrite" type="primary" :loading="creating" @click="createSheet">
           <template #icon><Plus /></template>
           新建细码单
@@ -14,7 +14,7 @@
     </div>
 
     <XxlPanel flush>
-      <div class="toolbar">
+      <div class="table-toolbar">
         <XxlSearchBar
           v-model="query"
           :fields="searchFields"
@@ -41,19 +41,19 @@
           <span class="strong link" @click="openEdit(row)">{{ row.title }}</span>
         </template>
         <template #sheetDate="{ row }">
-          <span class="xl-mono">{{ row.sheetDate }}</span>
+          <span class="mono">{{ row.sheetDate }}</span>
         </template>
         <template #sectionCount="{ row }">
-          <span class="xl-mono">{{ row.sectionCount }}</span>
+          <span class="mono">{{ row.sectionCount }}</span>
         </template>
         <template #rollCount="{ row }">
-          <span class="xl-mono">{{ row.rollCount }}</span>
+          <span class="mono">{{ row.rollCount }}</span>
         </template>
         <template #totalMeters="{ row }">
-          <span class="xl-mono">{{ row.totalMeters.toFixed(1) }}</span>
+          <span class="mono">{{ row.totalMeters.toFixed(1) }}</span>
         </template>
         <template #totalKg="{ row }">
-          <span class="xl-mono">{{ row.totalKg.toFixed(1) }}</span>
+          <span class="mono">{{ row.totalKg.toFixed(1) }}</span>
         </template>
         <template #customers="{ row }">
           <template v-if="row.shipGroups && row.shipGroups.length">
@@ -212,10 +212,10 @@ onMounted(async () => {
 </script>
 
 <style scoped>
-.toolbar { padding: 12px 16px 0; }
-.strong { font-weight: var(--xl-font-weight-medium); }
-.link { cursor: pointer; color: var(--xl-color-primary); }
+.table-toolbar { padding: 12px 16px 0; }
+.strong { font-weight: var(--font-weight-medium); }
+.link { cursor: pointer; color: var(--color-primary); }
 .link:hover { text-decoration: underline; }
-.muted { color: var(--xl-color-text-secondary); font-size: var(--xl-font-size-sm); }
+.muted { color: var(--color-text-secondary); font-size: var(--font-size-sm); }
 .mr { margin-right: 6px; }
 </style>

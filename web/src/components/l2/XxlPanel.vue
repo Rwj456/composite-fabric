@@ -27,22 +27,22 @@ defineProps({
 
 <style scoped>
 .xxl-panel {
-  background: var(--xl-color-bg-container);
-  border: 1px solid var(--xl-color-border);
-  border-radius: var(--xl-card-radius);
-  box-shadow: var(--xl-card-shadow);
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--card-radius);
+  box-shadow: var(--card-shadow);
   overflow: hidden;
 }
 .xxl-panel__head {
   display: flex; align-items: center; justify-content: space-between;
-  gap: var(--xl-space-4); flex-wrap: wrap;
-  padding: var(--xl-space-4) var(--xl-space-5);
-  border-bottom: 1px solid var(--xl-color-border);
+  gap: var(--space-4); flex-wrap: wrap;
+  padding: var(--space-4) var(--space-5);
+  border-bottom: 1px solid var(--color-border);
 }
-.xxl-panel__title { display: flex; align-items: baseline; gap: var(--xl-space-2); }
-.xxl-panel__title > :first-child { font-size: var(--xl-font-size-base); font-weight: var(--xl-font-weight-semibold); }
-.xxl-panel__subtitle { font-size: var(--xl-font-size-xs); color: var(--xl-color-text-secondary); }
-.xxl-panel__actions { display: flex; align-items: center; gap: var(--xl-space-2); }
-.xxl-panel__body { padding: var(--xl-space-5); }
+.xxl-panel__title { display: flex; align-items: baseline; gap: var(--space-2); }
+.xxl-panel__title > :first-child { font-size: var(--font-size-base); font-weight: var(--font-weight-semibold); }
+.xxl-panel__subtitle { font-size: var(--font-size-xs); color: var(--color-text-secondary); }
+.xxl-panel__actions { display: flex; align-items: center; gap: var(--space-2); }
+.xxl-panel__body { padding: var(--space-5); }
 .xxl-panel__body.is-flush { padding: 0; }
 </style>

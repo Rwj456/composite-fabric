@@ -1,11 +1,11 @@
 <template>
-  <div class="xl-page">
-    <div class="xl-page__header">
+  <div class="page">
+    <div class="page-header">
       <div>
-        <h2 class="xl-page__title">摇绒工单</h2>
-        <p class="xl-page__subtitle">损耗率 = (白胚总重量 − 摇绒后重量) ÷ 白胚总重量 · 加工费 = 单价 × 摇绒后重量</p>
+        <h2 class="page-title">摇绒工单</h2>
+        <p class="page-subtitle">损耗率 = (白胚总重量 − 摇绒后重量) ÷ 白胚总重量 · 加工费 = 单价 × 摇绒后重量</p>
       </div>
-      <div class="xl-page__actions">
+      <div class="page-actions">
         <XxlButton v-if="auth.canWrite" type="primary" @click="openCreate">
           <template #icon><Plus /></template>
           开摇绒工单
@@ -24,7 +24,7 @@
     </XxlPanel>
 
     <XxlPanel flush>
-      <div class="toolbar">
+      <div class="table-toolbar">
         <XxlSearchBar v-model="query" :fields="searchFields" :loading="loading" @search="onSearch" @reset="onSearch" />
       </div>
 
@@ -272,17 +272,17 @@ onMounted(() => { load(); loadSuppliers(); });
 </script>
 
 <style scoped>
-.toolbar { padding: var(--xl-space-4) var(--xl-space-5); border-bottom: 1px solid var(--xl-color-border); }
-.strong { font-weight: var(--xl-font-weight-medium); }
-.sep { margin: 0 4px; color: var(--xl-color-text-disabled); }
-.mono-code { font-family: var(--xl-font-mono); }
-.mb { margin-bottom: var(--xl-space-4); }
+.table-toolbar { padding: var(--space-3) var(--space-4); border-bottom: 1px solid var(--color-border-light); }
+.strong { font-weight: var(--font-weight-medium); }
+.sep { margin: 0 4px; color: var(--color-text-muted); }
+.mono-code { font-family: var(--font-mono); }
+.mb { margin-bottom: var(--space-4); }
 .legend-panel { margin-bottom: 0; }
-.loss-legend { display: flex; align-items: center; gap: var(--xl-space-5); padding: var(--xl-space-3) var(--xl-space-5); flex-wrap: wrap; }
-.legend-title { font-size: var(--xl-font-size-sm); color: var(--xl-color-text-secondary); }
-.legend-item { display: inline-flex; align-items: center; gap: 4px; font-size: var(--xl-font-size-sm); }
-.dot { width: 8px; height: 8px; border-radius: var(--xl-radius-full); display: inline-block; }
-.dot.is-good { background: var(--xl-loss-good); }
-.dot.is-warn { background: var(--xl-loss-warn); }
-.dot.is-bad { background: var(--xl-loss-bad); }
+.loss-legend { display: flex; align-items: center; gap: var(--space-5); padding: var(--space-3) var(--space-5); flex-wrap: wrap; }
+.legend-title { font-size: var(--font-size-sm); color: var(--color-text-secondary); }
+.legend-item { display: inline-flex; align-items: center; gap: 4px; font-size: var(--font-size-sm); }
+.dot { width: 8px; height: 8px; border-radius: var(--radius-full); display: inline-block; }
+.dot.is-good { background: var(--loss-good); }
+.dot.is-warn { background: var(--loss-warn); }
+.dot.is-bad { background: var(--loss-bad); }
 </style>

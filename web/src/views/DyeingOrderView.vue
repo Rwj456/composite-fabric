@@ -1,11 +1,11 @@
 <template>
-  <div class="xl-page">
-    <div class="xl-page__header">
+  <div class="page">
+    <div class="page-header">
       <div>
-        <h2 class="xl-page__title">印染工单</h2>
-        <p class="xl-page__subtitle">投入重量由系统自动归集该生产单元全部白胚分配重量（只读）</p>
+        <h2 class="page-title">印染工单</h2>
+        <p class="page-subtitle">投入重量由系统自动归集该生产单元全部白胚分配重量（只读）</p>
       </div>
-      <div class="xl-page__actions">
+      <div class="page-actions">
         <XxlButton v-if="auth.canWrite" type="primary" @click="openCreate">
           <template #icon><Plus /></template>
           开印染工单
@@ -14,7 +14,7 @@
     </div>
 
     <XxlPanel flush>
-      <div class="toolbar">
+      <div class="table-toolbar">
         <XxlSearchBar v-model="query" :fields="searchFields" :loading="loading" @search="onSearch" @reset="onSearch" />
       </div>
 
@@ -244,9 +244,9 @@ onMounted(() => { load(); loadSuppliers(); });
 </script>
 
 <style scoped>
-.toolbar { padding: var(--xl-space-4) var(--xl-space-5); border-bottom: 1px solid var(--xl-color-border); }
-.strong { font-weight: var(--xl-font-weight-medium); }
-.sep { margin: 0 4px; color: var(--xl-color-text-disabled); }
-.mono-code { font-family: var(--xl-font-mono); }
-.mb { margin-bottom: var(--xl-space-3); }
+.table-toolbar { padding: var(--space-3) var(--space-4); border-bottom: 1px solid var(--color-border-light); }
+.strong { font-weight: var(--font-weight-medium); }
+.sep { margin: 0 4px; color: var(--color-text-muted); }
+.mono-code { font-family: var(--font-mono); }
+.mb { margin-bottom: var(--space-3); }
 </style>

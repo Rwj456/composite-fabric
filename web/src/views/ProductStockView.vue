@@ -1,11 +1,11 @@
 <template>
-  <div class="xl-page">
-    <div class="xl-page__header">
+  <div class="page">
+    <div class="page-header">
       <div>
-        <h2 class="xl-page__title">成品库存</h2>
-        <p class="xl-page__subtitle">库存匹数 = 复合后匹数 − 已装车匹数 · 重量口径同理（装车重量手工登记）</p>
+        <h2 class="page-title">成品库存</h2>
+        <p class="page-subtitle">库存匹数 = 复合后匹数 − 已装车匹数 · 重量口径同理（装车重量手工登记）</p>
       </div>
-      <div class="xl-page__actions">
+      <div class="page-actions">
         <XxlButton :loading="loading" @click="load">
           <template #icon><Refresh /></template>
           刷新
@@ -14,7 +14,7 @@
     </div>
 
     <!-- 汇总卡 -->
-    <div class="xl-grid xl-grid--stats">
+    <div class="grid grid-stats">
       <XxlStatCard title="复合产出匹数" :value="summary.outputRolls" unit="匹" kind="int" tone="primary" icon="CopyDocument" />
       <XxlStatCard title="复合产出重量" :value="summary.outputWeight" unit="kg" kind="weight" tone="info" icon="Box" />
       <XxlStatCard title="已装车匹数" :value="summary.shippedRolls" unit="匹" kind="int" tone="warning" icon="Van" />
@@ -23,7 +23,7 @@
     </div>
 
     <XxlPanel flush>
-      <div class="toolbar">
+      <div class="table-toolbar">
         <XxlSearchBar v-model="query" :fields="searchFields" :loading="loading" @search="onSearch" @reset="onSearch" />
       </div>
 
@@ -51,7 +51,7 @@
     <!-- 底部扎染库存（与复合产出一处看全） -->
     <XxlPanel flush>
       <div class="toolbar stock-head">
-        <span class="xl-page__subtitle">底部扎染库存（按客户+色名：扎染产出 − 已用于复合 = 库存）</span>
+        <span class="page-subtitle">底部扎染库存（按客户+色名：扎染产出 − 已用于复合 = 库存）</span>
         <XxlButton size="small" text type="primary" :loading="bottomLoading" @click="loadBottomStock">刷新</XxlButton>
       </div>
       <XxlDataTable
@@ -60,7 +60,7 @@
         :loading="bottomLoading"
         :pagination="false"
         empty-text="暂无底部扎染库存（扎染工单录入产出后自动生成）"
-        :max-height="320"
+        :max-height="bottomList.length > 0 ? 320 : undefined"
       >
         <template #customerName="{ row }">
           <span class="strong">{{ row.customerName }}</span>
@@ -160,11 +160,11 @@ onMounted(() => { load(); loadBottomStock(); });
 </script>
 
 <style scoped>
-.toolbar { padding: var(--xl-space-4) var(--xl-space-5); border-bottom: 1px solid var(--xl-color-border); }
+.table-toolbar { padding: var(--space-3) var(--space-4); border-bottom: 1px solid var(--color-border-light); }
 .stock-head {
   display: flex; align-items: center; justify-content: space-between;
 }
-.strong { font-weight: var(--xl-font-weight-medium); }
-.sep { margin: 0 4px; color: var(--xl-color-text-disabled); }
-.mono-code { font-family: var(--xl-font-mono); }
+.strong { font-weight: var(--font-weight-medium); }
+.sep { margin: 0 4px; color: var(--color-text-muted); }
+.mono-code { font-family: var(--font-mono); }
 </style>

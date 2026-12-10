@@ -38,6 +38,6 @@ defineProps({
 </script>
 
 <style scoped>
-.xxl-desc :deep(.xxl-desc__label) { width: 120px; color: var(--xl-color-text-secondary); }
-.xxl-desc__strong { font-weight: var(--xl-font-weight-medium); }
+.xxl-desc :deep(.xxl-desc__label) { width: 120px; color: var(--color-text-secondary); }
+.xxl-desc__strong { font-weight: var(--font-weight-medium); }
 </style>

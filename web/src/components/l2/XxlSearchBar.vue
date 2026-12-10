@@ -113,10 +113,10 @@ function defaultWidth(f) {
 <style scoped>
 .xxl-search-bar {
   display: flex; align-items: center; justify-content: space-between;
-  gap: var(--xl-space-4); flex-wrap: wrap;
+  gap: var(--space-4); flex-wrap: wrap;
 }
-.xxl-search-bar__fields { display: flex; align-items: center; gap: var(--xl-space-3); flex-wrap: wrap; }
-.xxl-search-bar__item { display: flex; align-items: center; gap: var(--xl-space-2); }
-.xxl-search-bar__label { font-size: var(--xl-font-size-sm); color: var(--xl-color-text-secondary); white-space: nowrap; }
-.xxl-search-bar__actions { display: flex; align-items: center; gap: var(--xl-space-2); }
+.xxl-search-bar__fields { display: flex; align-items: center; gap: var(--space-3); flex-wrap: wrap; }
+.xxl-search-bar__item { display: flex; align-items: center; gap: var(--space-2); }
+.xxl-search-bar__label { font-size: var(--font-size-sm); color: var(--color-text-secondary); white-space: nowrap; }
+.xxl-search-bar__actions { display: flex; align-items: center; gap: var(--space-2); }
 </style>

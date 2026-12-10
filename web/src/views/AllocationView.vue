@@ -1,9 +1,9 @@
 <template>
-  <div class="xl-page">
-    <div class="xl-page__header">
+  <div class="page">
+    <div class="page-header">
       <div>
-        <h2 class="xl-page__title">白胚分配</h2>
-        <p class="xl-page__subtitle">按匹数把白胚批次分配到生产单元（客户+色号），实时校验剩余匹数</p>
+        <h2 class="page-title">白胚分配</h2>
+        <p class="page-subtitle">按匹数把白胚批次分配到生产单元（客户+色号），实时校验剩余匹数</p>
       </div>
     </div>
 
@@ -27,7 +27,7 @@
       <!-- 分配明细 -->
       <el-tab-pane label="分配明细" name="list">
         <XxlPanel flush>
-          <div class="toolbar">
+          <div class="table-toolbar">
             <XxlSearchBar v-model="query" :fields="searchFields" :loading="loading" @search="onSearch" @reset="onSearch" />
           </div>
           <XxlDataTable
@@ -65,7 +65,7 @@
       <div v-if="modal.row" class="edit-info">
         <div class="edit-row"><span>批次</span><b class="mono-code">{{ modal.row.batch_no }}</b></div>
         <div class="edit-row"><span>生产单元</span><b>{{ modal.row.customer_name }} · {{ modal.row.color_code }}</b></div>
-        <div class="edit-row"><span>本批次剩余匹数</span><b class="xl-mono">{{ modal.remain }}</b></div>
+        <div class="edit-row"><span>本批次剩余匹数</span><b class="mono">{{ modal.remain }}</b></div>
       </div>
       <el-form label-width="100px">
         <XxlFormItem label="分配匹数" required>
@@ -211,12 +211,12 @@ onMounted(() => { load(); loadBatches(); });
 </script>
 
 <style scoped>
-.alloc-tabs :deep(.el-tabs__header) { margin-bottom: var(--xl-space-4); }
-.toolbar { padding: var(--xl-space-4) var(--xl-space-5); border-bottom: 1px solid var(--xl-color-border); }
-.strong { font-weight: var(--xl-font-weight-medium); }
-.sep { margin: 0 4px; color: var(--xl-color-text-disabled); }
-.mono-code { font-family: var(--xl-font-mono); }
-.edit-info { display: flex; flex-direction: column; gap: var(--xl-space-2); margin-bottom: var(--xl-space-4); padding: var(--xl-space-3) var(--xl-space-4); background: var(--xl-color-bg-hover); border-radius: var(--xl-radius-md); }
-.edit-row { display: flex; justify-content: space-between; font-size: var(--xl-font-size-sm); }
-.edit-row > span:first-child { color: var(--xl-color-text-secondary); }
+.alloc-tabs :deep(.el-tabs__header) { margin-bottom: var(--space-4); }
+.table-toolbar { padding: var(--space-3) var(--space-4); border-bottom: 1px solid var(--color-border-light); }
+.strong { font-weight: var(--font-weight-medium); }
+.sep { margin: 0 4px; color: var(--color-text-muted); }
+.mono-code { font-family: var(--font-mono); }
+.edit-info { display: flex; flex-direction: column; gap: var(--space-2); margin-bottom: var(--space-4); padding: var(--space-3) var(--space-4); background: var(--color-surface-hover); border-radius: var(--radius-md); }
+.edit-row { display: flex; justify-content: space-between; font-size: var(--font-size-sm); }
+.edit-row > span:first-child { color: var(--color-text-secondary); }
 </style>

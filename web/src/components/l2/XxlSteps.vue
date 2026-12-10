@@ -24,6 +24,6 @@ defineProps({
 </script>
 
 <style scoped>
-.xxl-steps { padding: var(--xl-space-2) 0; }
-.xxl-steps :deep(.el-step__title) { font-size: var(--xl-font-size-sm); }
+.xxl-steps { padding: var(--space-2) 0; }
+.xxl-steps :deep(.el-step__title) { font-size: var(--font-size-sm); }
 </style>

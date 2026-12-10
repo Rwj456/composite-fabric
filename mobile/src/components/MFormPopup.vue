@@ -3,8 +3,8 @@
     position="bottom"
     round
     :style="{ height: '85vh' }"
-    :modelValue="visible"
-    @update:modelValue="$emit('update:visible', $event)"
+    :show="visible"
+    @update:show="$emit('update:visible', $event)"
   >
     <div class="m-form-popup">
       <div class="m-form-popup__header">

@@ -1,11 +1,11 @@
 <template>
-  <div class="xl-page">
-    <div class="xl-page__header">
+  <div class="page">
+    <div class="page-header">
       <div>
-        <h2 class="xl-page__title">扎染工单</h2>
-        <p class="xl-page__subtitle">底部组分 · 投入重量 = 投入匹数 × 池平均单匹重 · 加工费 = 扎染单价 × 扎染后重量（不计算损耗）</p>
+        <h2 class="page-title">扎染工单</h2>
+        <p class="page-subtitle">底部组分 · 投入重量 = 投入匹数 × 池平均单匹重 · 加工费 = 扎染单价 × 扎染后重量（不计算损耗）</p>
       </div>
-      <div class="xl-page__actions">
+      <div class="page-actions">
         <XxlButton v-if="auth.canWrite" type="primary" @click="openCreate">
           <template #icon><Plus /></template>
           开扎染工单
@@ -16,7 +16,7 @@
     <!-- 扎染库存账（按客户+色名：产出入账、复合出账、剩余库存） -->
     <XxlPanel flush class="mb-panel">
       <div class="stock-head">
-        <span class="xl-page__subtitle">扎染库存账（产出 − 已用于复合 = 库存）</span>
+        <span class="page-subtitle">扎染库存账（产出 − 已用于复合 = 库存）</span>
         <XxlButton size="small" text type="primary" :loading="stockLoading" @click="loadStock">刷新</XxlButton>
       </div>
       <XxlDataTable
@@ -25,7 +25,7 @@
         :loading="stockLoading"
         :pagination="false"
         empty-text="暂无扎染库存"
-        :max-height="240"
+        :max-height="stockRows.length > 0 ? 240 : undefined"
       >
         <template #customer_name="{ row }">
           <span>{{ row.customer_short_name || row.customer_name }}</span>
@@ -34,7 +34,7 @@
     </XxlPanel>
 
     <XxlPanel flush>
-      <div class="toolbar">
+      <div class="table-toolbar">
         <XxlSearchBar v-model="query" :fields="searchFields" :loading="loading" @search="onSearch" @reset="onSearch" />
       </div>
 
@@ -312,14 +312,14 @@ onMounted(async () => {
 </script>
 
 <style scoped>
-.toolbar { padding: var(--xl-space-4) var(--xl-space-5); border-bottom: 1px solid var(--xl-color-border); }
+.table-toolbar { padding: var(--space-3) var(--space-4); border-bottom: 1px solid var(--color-border-light); }
 .stock-head {
   display: flex; justify-content: space-between; align-items: center;
-  padding: var(--xl-space-4) var(--xl-space-5) var(--xl-space-2);
+  padding: var(--space-4) var(--space-5) var(--space-2);
 }
-.mb-panel { margin-bottom: var(--xl-space-4); }
-.strong { font-weight: var(--xl-font-weight-medium); }
-.sep { margin: 0 4px; color: var(--xl-color-text-disabled); }
-.mono-code { font-family: var(--xl-font-mono); }
-.mb { margin-bottom: var(--xl-space-4); }
+.mb-panel { margin-bottom: var(--space-4); }
+.strong { font-weight: var(--font-weight-medium); }
+.sep { margin: 0 4px; color: var(--color-text-muted); }
+.mono-code { font-family: var(--font-mono); }
+.mb { margin-bottom: var(--space-4); }
 </style>
