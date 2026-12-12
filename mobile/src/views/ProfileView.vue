@@ -71,7 +71,7 @@ async function handleLogout() {
   display: flex;
   align-items: center;
   gap: var(--sp-4);
-  background: linear-gradient(135deg, #1677ff, #4096ff);
+  background: var(--van-primary-color);
   border-radius: var(--radius-lg);
   padding: var(--sp-5);
   margin-bottom: var(--sp-4);

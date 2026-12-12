@@ -3,8 +3,8 @@
  * ============================================================================= */
 
 :root {
-  /* Vant 主题变量对齐设计色 */
-  --van-primary-color: #1677ff;
+  /* Vant 主题变量对齐设计色（与 PC 端同源：染蓝 #2563EB） */
+  --van-primary-color: #2563eb;
   --van-success-color: #52c41a;
   --van-warning-color: #faad14;
   --van-danger-color: #ff4d4f;
@@ -158,6 +158,21 @@ a { color: var(--van-primary-color); text-decoration: none; }
 }
 
 .m-list-item:last-child { border-bottom: none; }
+
+/* ---------- 入口图标块：中性面 + 次级文字色，不给每个入口配彩色 ---------- */
+.entry-icon {
+  width: 40px;
+  height: 40px;
+  border-radius: var(--radius-md);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: #f2f3f5;
+  color: var(--m-text-secondary);
+  font-size: 20px;
+  flex-shrink: 0;
+  margin-right: 12px;
+}
 
 /* ---------- 空状态 ---------- */
 .m-empty {

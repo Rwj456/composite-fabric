@@ -123,7 +123,7 @@ a:hover { color: var(--color-primary-hover); }
 
 /* ---------- 页面容器 ---------- */
 .page {
-  padding: var(--space-5);
+  padding: var(--space-6);
   display: flex;
   flex-direction: column;
   gap: var(--space-4);
@@ -166,18 +166,12 @@ a:hover { color: var(--color-primary-hover); }
   border-radius: var(--card-radius);
   box-shadow: var(--card-shadow);
   padding: var(--card-padding);
-  transition: box-shadow var(--duration-base) var(--ease-out),
-              transform var(--duration-base) var(--ease-out);
-}
-
-.card:hover {
-  box-shadow: var(--card-shadow-hover);
 }
 
 .card--flush { padding: 0; }
 .card--interactive { cursor: pointer; }
 .card--interactive:hover {
-  transform: translateY(-2px);
+  background: var(--color-surface-hover);
 }
 
 .card-header {
@@ -200,60 +194,45 @@ a:hover { color: var(--color-primary-hover); }
 }
 
 /* ---------- 栅格 ---------- */
-.grid { 
-  display: grid; 
-  gap: var(--space-3); 
-}
-
-.grid-stats { 
-  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); 
+/* 注意：限定为 div.grid，避免与细码单编辑页的 <table class="grid"> 撞车 ——
+   通用 .grid 会把表格变成 CSS Grid 容器，列宽算法失效、表头与数据行错位 */
+div.grid {
+  display: grid;
   gap: var(--space-3);
 }
 
-.grid-2 { 
-  grid-template-columns: repeat(auto-fit, minmax(340px, 1fr)); 
+div.grid-stats {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
   gap: var(--space-3);
 }
 
-.grid-3 {
+div.grid-2 {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(340px, 1fr));
+  gap: var(--space-3);
+}
+
+div.grid-3 {
+  display: grid;
   grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
   gap: var(--space-3);
 }
 
-/* ---------- 统计卡片 ---------- */
+/* ---------- 统计卡片：标签 + 数字 + 补充说明，不加装饰 ---------- */
 .stat-card {
   background: var(--color-surface);
   border: 1px solid var(--color-border-light);
   border-radius: var(--radius-md);
   padding: var(--space-4);
-  position: relative;
-  overflow: hidden;
-  transition: all var(--duration-base) var(--ease-out);
-}
-
-.stat-card::before {
-  content: '';
-  position: absolute;
-  top: 0;
-  left: 0;
-  right: 0;
-  height: 3px;
-  background: linear-gradient(90deg, var(--color-primary), var(--blue-400));
-  opacity: 0;
-  transition: opacity var(--duration-base);
-}
-
-.stat-card:hover::before {
-  opacity: 1;
-}
-
-.stat-card:hover {
-  box-shadow: var(--shadow-md);
-  transform: translateY(-2px);
 }
 
 .stat-card.clickable {
   cursor: pointer;
+}
+
+.stat-card.clickable:hover {
+  background: var(--color-surface-hover);
 }
 
 .stat-card-header {
@@ -269,22 +248,11 @@ a:hover { color: var(--color-primary-hover); }
   font-weight: var(--font-weight-medium);
 }
 
-.stat-card-icon {
-  width: 32px;
-  height: 32px;
-  border-radius: var(--radius-sm);
-  display: grid;
-  place-items: center;
-  font-size: 16px;
-  background: var(--color-primary-light);
-  color: var(--color-primary);
-}
-
 .stat-card-value {
   font-family: var(--font-mono);
   font-variant-numeric: tabular-nums;
   font-size: var(--font-size-2xl);
-  font-weight: var(--font-weight-bold);
+  font-weight: var(--font-weight-semibold);
   line-height: 1.2;
   color: var(--color-text);
 }
@@ -303,28 +271,6 @@ a:hover { color: var(--color-primary-hover); }
   display: flex;
   flex-wrap: wrap;
   gap: var(--space-1);
-}
-
-/* 统计卡片色调变体 */
-.stat-card.tone-primary .stat-card-icon {
-  background: var(--color-primary-light);
-  color: var(--color-primary);
-}
-.stat-card.tone-success .stat-card-icon {
-  background: var(--green-100);
-  color: var(--green-600);
-}
-.stat-card.tone-warning .stat-card-icon {
-  background: var(--amber-100);
-  color: var(--amber-600);
-}
-.stat-card.tone-danger .stat-card-icon {
-  background: var(--red-100);
-  color: var(--red-600);
-}
-.stat-card.tone-info .stat-card-icon {
-  background: var(--cyan-100);
-  color: var(--cyan-600);
 }
 
 /* ---------- 表格容器 ---------- */
@@ -357,7 +303,7 @@ a:hover { color: var(--color-primary-hover); }
   font-weight: var(--font-weight-medium);
   color: var(--color-text-secondary);
   font-size: var(--font-size-sm);
-  padding: 10px 0;
+  padding: 12px 0;
 }
 
 .el-table td.el-table__cell {
@@ -468,14 +414,10 @@ a:hover { color: var(--color-primary-hover); }
   to { opacity: 1; transform: translateY(0); }
 }
 
-@keyframes slideIn {
-  from { opacity: 0; transform: translateX(-12px); }
-  to { opacity: 1; transform: translateX(0); }
-}
-
-@keyframes scaleIn {
-  from { opacity: 0; transform: scale(0.95); }
-  to { opacity: 1; transform: scale(1); }
+/* 键盘焦点可见 */
+:focus-visible {
+  outline: 2px solid var(--color-primary);
+  outline-offset: 2px;
 }
 
 .fade-enter-active,
@@ -506,22 +448,17 @@ a:hover { color: var(--color-primary-hover); }
 .el-button {
   font-weight: var(--font-weight-medium);
   border-radius: var(--btn-radius);
-  transition: all var(--duration-fast) var(--ease-out);
+  transition: background-color var(--duration-fast) var(--ease-out),
+              border-color var(--duration-fast) var(--ease-out),
+              color var(--duration-fast) var(--ease-out),
+              opacity var(--duration-fast) var(--ease-out);
   font-size: var(--font-size-sm);
-  padding: 8px 15px;
+  padding: 8px 16px;
 }
 
 .el-button--small {
-  padding: 5px 11px;
+  padding: 4px 12px;
   font-size: var(--font-size-xs);
-}
-
-.el-button:hover {
-  transform: translateY(-1px);
-}
-
-.el-button:active {
-  transform: translateY(0);
 }
 
 /* ---------- Element Plus 表单组件优化 ---------- */
@@ -555,7 +492,7 @@ a:hover { color: var(--color-primary-hover); }
 .el-select__wrapper,
 .el-input-number .el-input__wrapper {
   border-radius: var(--input-radius);
-  transition: all var(--duration-fast) var(--ease-out);
+  transition: box-shadow var(--duration-fast) var(--ease-out);
   box-shadow: 0 0 0 1px var(--slate-300) inset;
   min-height: var(--input-height);
 }
@@ -581,7 +518,7 @@ a:hover { color: var(--color-primary-hover); }
   font-size: var(--font-size-sm);
   border-radius: var(--input-radius);
   box-shadow: 0 0 0 1px var(--slate-300) inset;
-  transition: all var(--duration-fast) var(--ease-out);
+  transition: box-shadow var(--duration-fast) var(--ease-out);
 }
 
 .el-textarea__inner:hover {

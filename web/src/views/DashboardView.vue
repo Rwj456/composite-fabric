@@ -15,18 +15,15 @@
 
     <!-- 统计卡片 -->
     <div class="grid grid-stats">
-      <div 
-        v-for="stat in stats" 
+      <div
+        v-for="stat in stats"
         :key="stat.label"
         class="stat-card"
-        :class="[`tone-${stat.tone}`, { clickable: stat.clickable }]"
+        :class="{ clickable: stat.clickable }"
         @click="stat.clickable && $router.push(stat.route)"
       >
         <div class="stat-card-header">
           <span class="stat-card-label">{{ stat.label }}</span>
-          <div class="stat-card-icon">
-            <el-icon><component :is="stat.icon" /></el-icon>
-          </div>
         </div>
         <div class="stat-card-value">
           {{ stat.value }}
@@ -38,33 +35,53 @@
       </div>
     </div>
 
-    <!-- 损耗分布 + 最近工单 -->
-    <div class="grid grid-2">
-      <!-- 损耗分布卡片 -->
-      <div class="card">
+    <!-- 损耗分布（主图） + 最近工单 -->
+    <div class="dash-split">
+      <!-- 损耗分布卡片：全屏唯一彩色处 -->
+      <div class="card dash-main">
         <div class="card-header">
           <div>
             <h3 class="card-title">损耗分档分布</h3>
-            <p class="card-subtitle">按生产单元统计（全站统一口径）</p>
+            <p class="card-subtitle">按生产单元统计 · 共 {{ allUnitsCount }} 个 · 全站统一口径</p>
           </div>
         </div>
-        
-        <div class="dist-grid">
-          <div class="dist-item good">
-            <div class="dist-num">{{ loss.distribution.good }}</div>
-            <div class="dist-label">≤ 5% 正常</div>
+
+        <div class="tier-chart">
+          <div class="tier-row">
+            <span class="tier-label">
+              正常<span class="tier-range">≤5%</span>
+            </span>
+            <span class="tier-track">
+              <i class="tier-bar good" :style="{ width: tierPct(loss.distribution.good) }" />
+            </span>
+            <span class="tier-count">
+              <b>{{ loss.distribution.good }}</b>
+              <small>{{ tierShare(loss.distribution.good) }}</small>
+            </span>
           </div>
-          <div class="dist-item warn">
-            <div class="dist-num">{{ loss.distribution.warn }}</div>
-            <div class="dist-label">5% ~ 10% 偏高</div>
+          <div class="tier-row">
+            <span class="tier-label">
+              偏高<span class="tier-range">5~10%</span>
+            </span>
+            <span class="tier-track">
+              <i class="tier-bar warn" :style="{ width: tierPct(loss.distribution.warn) }" />
+            </span>
+            <span class="tier-count">
+              <b>{{ loss.distribution.warn }}</b>
+              <small>{{ tierShare(loss.distribution.warn) }}</small>
+            </span>
           </div>
-          <div class="dist-item bad">
-            <div class="dist-num">{{ loss.distribution.bad }}</div>
-            <div class="dist-label">&gt; 10% 异常</div>
-          </div>
-          <div class="dist-item total">
-            <div class="dist-num">{{ allUnitsCount }}</div>
-            <div class="dist-label">生产单元总数</div>
+          <div class="tier-row">
+            <span class="tier-label">
+              异常<span class="tier-range">&gt;10%</span>
+            </span>
+            <span class="tier-track">
+              <i class="tier-bar bad" :style="{ width: tierPct(loss.distribution.bad) }" />
+            </span>
+            <span class="tier-count">
+              <b>{{ loss.distribution.bad }}</b>
+              <small>{{ tierShare(loss.distribution.bad) }}</small>
+            </span>
           </div>
         </div>
 
@@ -89,7 +106,7 @@
       </div>
 
       <!-- 最近工单卡片 -->
-      <div class="card">
+      <div class="card dash-side">
         <div class="card-header">
           <div>
             <h3 class="card-title">最近工单动态</h3>
@@ -150,7 +167,6 @@ import { ref, reactive, computed, onMounted } from 'vue';
 import { Refresh } from '@element-plus/icons-vue';
 import { dashboardApi } from '@composite-fabric/api';
 import { fmtPercent, fmtWeight } from '@/utils/format.js';
-
 const DYE_STATUS = { 0: '待印染', 1: '印染中', 2: '已印染' };
 const DYE_TAG = { 0: 'warning', 1: 'warning', 2: 'success' };
 const BRUSH_STATUS = { 0: '待摇绒', 1: '摇绒中', 2: '已完成' };
@@ -173,34 +189,31 @@ const recent = reactive({ dyeingOrders: [], brushingOrders: [] });
 
 const allUnitsCount = computed(() => loss.distribution.good + loss.distribution.warn + loss.distribution.bad);
 
+/** 分档条长：占生产单元总数的比例 */
+const tierPct = (n) => (allUnitsCount.value > 0 ? `${((n / allUnitsCount.value) * 100).toFixed(1)}%` : '0%');
+/** 分档占比文案 */
+const tierShare = (n) => (allUnitsCount.value > 0 ? fmtPercent(n / allUnitsCount.value, 1) : '—');
+
 const stats = computed(() => [
   {
     label: '在制生产单元',
     value: units.total,
     unit: '个',
-    tone: 'primary',
-    icon: 'Grid',
     sub: `待生产 ${units.pending} · 生产中 ${units.inProgress} · 已完成 ${units.done}`,
     clickable: true,
     route: { name: 'customer-colors' },
   },
   {
     label: '本月损耗率',
-    value: loss.monthLossRate,
-    kind: 'percent',
-    tone: toneOf(loss.monthLossLevel),
-    icon: 'TrendCharts',
+    value: loss.monthLossRate === null ? '—' : fmtPercent(loss.monthLossRate),
     sub: loss.monthLossRate === null ? '本月暂无完成摇绒' : `累计 ${fmtPercent(loss.allLossRate)}`,
     clickable: true,
     route: { name: 'loss-report' },
   },
   {
     label: '白胚库存',
-    value: inventory.remainWeight,
+    value: fmtWeight(inventory.remainWeight),
     unit: 'kg',
-    kind: 'weight',
-    tone: 'info',
-    icon: 'Box',
     sub: `剩余 ${inventory.remainRolls} 匹 / 累计 ${inventory.totalRolls} 匹`,
     clickable: true,
     route: { name: 'grey-batches' },
@@ -209,14 +222,9 @@ const stats = computed(() => [
     label: '待完成工单',
     value: pendingOrders.total,
     unit: '张',
-    tone: 'warning',
-    icon: 'Tickets',
     sub: `印染 ${pendingOrders.dyeing} · 摇绒 ${pendingOrders.brushing}`,
   },
 ]);
-
-const TONE = { good: 'success', warn: 'warning', bad: 'danger', none: 'default' };
-const toneOf = (lv) => TONE[lv] || 'default';
 
 async function load() {
   loading.value = true;
@@ -236,45 +244,82 @@ onMounted(load);
 </script>
 
 <style scoped>
-/* 损耗分布网格 */
-.dist-grid {
+/* 看板布局：宽主图 + 窄列表 */
+.dash-split {
   display: grid;
-  grid-template-columns: repeat(4, 1fr);
+  grid-template-columns: minmax(0, 2fr) minmax(320px, 1fr);
+  gap: var(--space-4);
+  align-items: start;
+}
+
+@media (max-width: 1100px) {
+  .dash-split { grid-template-columns: 1fr; }
+}
+
+/* 损耗分档横条图：全屏唯一彩色处，颜色只表达分档含义 */
+.tier-chart {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+}
+
+.tier-row {
+  display: grid;
+  grid-template-columns: 88px minmax(0, 1fr) 104px;
+  align-items: center;
   gap: var(--space-3);
-  margin-bottom: var(--space-4);
 }
 
-.dist-item {
-  border-radius: var(--radius-md);
-  padding: var(--space-4);
-  text-align: center;
-  transition: transform var(--duration-fast);
-}
-
-.dist-item:hover {
-  transform: scale(1.05);
-}
-
-.dist-item.good { background: var(--loss-good-bg); }
-.dist-item.warn { background: var(--loss-warn-bg); }
-.dist-item.bad { background: var(--loss-bad-bg); }
-.dist-item.total { background: var(--slate-100); }
-
-.dist-num {
-  font-family: var(--font-mono);
-  font-size: var(--font-size-2xl);
-  font-weight: var(--font-weight-bold);
-  margin-bottom: var(--space-1);
-}
-
-.dist-item.good .dist-num { color: var(--loss-good); }
-.dist-item.warn .dist-num { color: var(--loss-warn); }
-.dist-item.bad .dist-num { color: var(--loss-bad); }
-.dist-item.total .dist-num { color: var(--color-text); }
-
-.dist-label {
-  font-size: var(--font-size-xs);
+.tier-label {
+  display: flex;
+  flex-direction: column;
+  line-height: 1.3;
+  font-size: var(--font-size-sm);
   color: var(--color-text-secondary);
+}
+
+.tier-range {
+  font-family: var(--font-mono);
+  font-size: var(--font-size-xs);
+  color: var(--color-text-muted);
+}
+
+.tier-track {
+  height: 12px;
+  background: var(--slate-100);
+  border-radius: var(--radius-full);
+  overflow: hidden;
+}
+
+.tier-bar {
+  display: block;
+  height: 100%;
+  border-radius: var(--radius-full);
+  transition: width var(--duration-slow) var(--ease-out);
+}
+
+.tier-bar.good { background: var(--loss-good); }
+.tier-bar.warn { background: var(--loss-warn); }
+.tier-bar.bad { background: var(--loss-bad); }
+
+.tier-count {
+  display: flex;
+  align-items: baseline;
+  justify-content: flex-end;
+  gap: var(--space-1);
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+}
+
+.tier-count b {
+  font-size: var(--font-size-lg);
+  font-weight: var(--font-weight-semibold);
+  color: var(--color-text);
+}
+
+.tier-count small {
+  font-size: var(--font-size-xs);
+  color: var(--color-text-muted);
 }
 
 /* 分割线 */
@@ -351,12 +396,10 @@ onMounted(load);
   padding: var(--space-3);
   border-radius: var(--radius-sm);
   background: var(--slate-50);
-  transition: all var(--duration-fast);
 }
 
 .order-item:hover {
   background: var(--slate-100);
-  transform: translateX(4px);
 }
 
 .order-info {
@@ -394,7 +437,9 @@ onMounted(load);
   font-size: var(--font-size-sm);
   font-weight: var(--font-weight-medium);
   cursor: pointer;
-  transition: all var(--duration-fast);
+  transition: background-color var(--duration-fast),
+              border-color var(--duration-fast),
+              color var(--duration-fast);
 }
 
 .btn-secondary {

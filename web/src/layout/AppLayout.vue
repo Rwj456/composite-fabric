@@ -74,9 +74,7 @@
         </div>
 
         <div class="header-right">
-          <el-tag :type="roleTagType" size="small" effect="light" class="role-tag">
-            {{ roleText }}
-          </el-tag>
+          <span class="role-tag">{{ roleText }}</span>
           
           <el-dropdown trigger="click" @command="onCommand" class="user-dropdown">
             <span class="user-trigger">
@@ -127,9 +125,7 @@ const user = computed(() => auth.user);
 const avatarText = computed(() => (user.value?.displayName || user.value?.username || '?').slice(0, 1));
 
 const ROLE_TEXT = { admin: '管理员', operator: '操作员', viewer: '只读' };
-const ROLE_TAG = { admin: 'danger', operator: 'primary', viewer: 'info' };
 const roleText = computed(() => ROLE_TEXT[auth.role] || auth.role);
-const roleTagType = computed(() => ROLE_TAG[auth.role] || 'info');
 
 const activePath = computed(() => route.path);
 const currentTitle = computed(() => route.meta.title || '');
@@ -210,15 +206,14 @@ async function onCommand(cmd) {
   height: 36px;
   flex: 0 0 36px;
   border-radius: var(--radius-md);
-  background: linear-gradient(135deg, var(--blue-500), var(--blue-600));
+  background: var(--color-primary);
   display: grid;
   place-items: center;
-  box-shadow: var(--shadow-primary);
 }
 
 .logo-icon {
   color: white;
-  font-weight: var(--font-weight-bold);
+  font-weight: var(--font-weight-semibold);
   font-size: var(--font-size-lg);
 }
 
@@ -226,7 +221,6 @@ async function onCommand(cmd) {
   display: flex;
   flex-direction: column;
   white-space: nowrap;
-  animation: slideIn 0.3s var(--ease-out);
 }
 
 .brand-title {
@@ -255,12 +249,13 @@ async function onCommand(cmd) {
 }
 
 .nav-menu :deep(.el-menu-item) {
-  height: 40px;
-  line-height: 40px;
+  height: 36px;
+  line-height: 36px;
   margin: 2px var(--space-3);
   border-radius: var(--radius-sm);
   padding-left: var(--space-3) !important;
-  transition: all var(--duration-fast) var(--ease-out);
+  transition: background-color var(--duration-fast) var(--ease-out),
+              color var(--duration-fast) var(--ease-out);
 }
 
 .nav-menu :deep(.el-menu-item:hover) {
@@ -286,12 +281,11 @@ async function onCommand(cmd) {
 }
 
 .nav-group-label {
-  padding: var(--space-4) var(--space-4) var(--space-2);
+  padding: var(--space-6) var(--space-4) var(--space-2);
   font-size: var(--font-size-xs);
   font-weight: var(--font-weight-medium);
   color: var(--color-text-muted);
-  text-transform: uppercase;
-  letter-spacing: 0.05em;
+  letter-spacing: 0;
 }
 
 .nav-icon {
@@ -356,8 +350,6 @@ async function onCommand(cmd) {
   height: var(--header-height);
   flex: 0 0 var(--header-height);
   background: var(--header-bg);
-  backdrop-filter: blur(var(--header-blur));
-  -webkit-backdrop-filter: blur(var(--header-blur));
   border-bottom: 1px solid var(--color-border-light);
   display: flex;
   align-items: center;
@@ -386,7 +378,7 @@ async function onCommand(cmd) {
   border-radius: var(--radius-sm);
   cursor: pointer;
   color: var(--color-text-secondary);
-  transition: all var(--duration-fast);
+  transition: background-color var(--duration-fast), color var(--duration-fast);
 }
 
 .collapse-btn:hover {
@@ -405,7 +397,8 @@ async function onCommand(cmd) {
 }
 
 .role-tag {
-  font-weight: var(--font-weight-medium);
+  font-size: var(--font-size-xs);
+  color: var(--color-text-secondary);
 }
 
 .user-dropdown {
@@ -427,8 +420,8 @@ async function onCommand(cmd) {
 }
 
 .user-avatar {
-  background: linear-gradient(135deg, var(--blue-500), var(--blue-600));
-  color: white;
+  background: var(--slate-200);
+  color: var(--slate-700);
   font-weight: var(--font-weight-medium);
   font-size: var(--font-size-sm);
 }

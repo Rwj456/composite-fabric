@@ -104,13 +104,26 @@
         <!-- 行编辑表格 -->
         <div class="grid-wrap">
           <table class="grid" @keydown="onGridKeydown">
+            <colgroup>
+              <col class="col-sel" />
+              <col class="col-no" />
+              <col class="col-roll" />
+              <col class="col-num" />
+              <col class="col-num" />
+              <col class="col-cum" />
+              <col class="col-cum" />
+              <col class="col-cum" />
+              <col class="col-grp" />
+              <col class="col-void" />
+              <col class="col-del" />
+            </colgroup>
             <thead>
               <tr>
                 <th class="c-sel"><input type="checkbox" :checked="allSelected" @change="toggleSelectAll" /></th>
                 <th class="c-no">#</th>
                 <th class="c-in">卷号</th>
-                <th class="c-in">米数(M)</th>
-                <th class="c-in">公斤(KG)</th>
+                <th class="c-in c-num">米数(M)</th>
+                <th class="c-in c-num">公斤(KG)</th>
                 <th class="c-cum">米重比</th>
                 <th class="c-cum">累计米</th>
                 <th class="c-cum">累计KG</th>
@@ -125,13 +138,13 @@
                   <input type="checkbox" :checked="selectedKeys.has(r._key)" @change="toggleSelect(r._key)" />
                 </td>
                 <td class="c-no">{{ i + 1 }}</td>
-                <td :class="cellCls(i, 'no')">
+                <td class="c-in" :class="cellCls(i, 'no')">
                   <input v-model="r.rollNo" class="cell-in" data-f="no" inputmode="numeric" @input="onCellEdit(r)" />
                 </td>
-                <td :class="cellCls(i, 'm')">
+                <td class="c-in c-num" :class="cellCls(i, 'm')">
                   <input v-model="r.meters" class="cell-in num" data-f="m" inputmode="decimal" @input="onCellEdit(r)" />
                 </td>
-                <td :class="cellCls(i, 'k')">
+                <td class="c-in c-num" :class="cellCls(i, 'k')">
                   <input v-model="r.kilograms" class="cell-in num" data-f="k" inputmode="decimal" @input="onCellEdit(r)" />
                 </td>
                 <td class="c-cum">{{ rowRatio(r) }}</td>
@@ -154,11 +167,17 @@
             </tbody>
             <tfoot v-if="current.rolls.length">
               <tr class="total-row">
-                <td></td><td></td>
+                <td></td>
+                <td class="c-no">合计</td>
                 <td class="c-in">{{ currentTotal.n }} 卷</td>
-                <td class="c-in num">{{ currentTotal.m.toFixed(1) }}</td>
-                <td class="c-in num">{{ currentTotal.k.toFixed(1) }}</td>
-                <td colspan="5"></td>
+                <td class="c-in c-num">{{ currentTotal.m.toFixed(1) }}</td>
+                <td class="c-in c-num">{{ currentTotal.k.toFixed(1) }}</td>
+                <td></td>
+                <td></td>
+                <td></td>
+                <td></td>
+                <td></td>
+                <td></td>
               </tr>
             </tfoot>
           </table>
@@ -969,32 +988,56 @@ onBeforeUnmount(() => {
 }
 .bulk-select { width: 220px; }
 
-/* 行编辑表格 */
+/* 行编辑表格：列宽由 colgroup 统一决定，表头/数据行/合计行必须共用同一套 */
 .grid-wrap {
   background: var(--color-surface); border: 1px solid var(--color-border);
   border-radius: 8px; overflow: auto; max-height: 62vh;
 }
-.grid { width: 100%; border-collapse: collapse; font-size: 13px; }
+.grid {
+  width: 100%; border-collapse: collapse; font-size: 13px;
+  table-layout: fixed; min-width: 904px;
+}
 .grid th {
   position: sticky; top: 0; z-index: 2; background: var(--color-bg);
   font-weight: 600; color: var(--color-text-secondary); font-size: 12px;
   padding: 8px; border-bottom: 1px solid var(--color-border); white-space: nowrap;
+  text-align: left;
 }
 .grid td { padding: 3px 6px; border-bottom: 1px solid var(--color-border-light, #eef0f4); }
 .grid tr:hover td { background: var(--color-bg); }
 .grid tr.void td { opacity: .55; }
 .grid tr.void input.cell-in { text-decoration: line-through; }
 .grid tr.rowsel td { background: var(--color-primary-light, #eef3fb); }
-.c-sel { width: 34px; text-align: center; }
-.c-no { width: 36px; color: var(--color-text-secondary); font-size: 11px; text-align: center; }
-.c-in { width: 110px; }
-.c-cum { width: 84px; text-align: right; color: var(--color-text-secondary); font-size: 11.5px; font-variant-numeric: tabular-nums; }
-.c-grp { width: 150px; }
-.c-void { width: 46px; text-align: center; }
-.c-del { width: 30px; text-align: center; }
+
+/* 列宽：与 colgroup 一一对应 */
+.col-sel { width: 36px; }
+.col-no { width: 40px; }
+.col-roll { width: 108px; }
+.col-num { width: 112px; }
+.col-cum { width: 84px; }
+.col-grp { width: 158px; }
+.col-void { width: 52px; }
+.col-del { width: 34px; }
+
+.c-sel { text-align: center; }
+.c-no { color: var(--color-text-secondary); font-size: 11px; text-align: center; }
+.c-in { text-align: left; }
+.c-num { text-align: right; }
+.c-cum { text-align: right; color: var(--color-text-secondary); font-size: 11.5px; font-variant-numeric: tabular-nums; }
+.c-void { text-align: center; }
+.c-del { text-align: center; }
+
+/* 表头对齐跟随各自的列，保证与数据行同一条基线 */
+.grid th.c-num,
+.grid th.c-cum { text-align: right; }
+.grid th.c-sel,
+.grid th.c-no,
+.grid th.c-void,
+.grid th.c-del { text-align: center; }
 .cell-in {
   width: 100%; border: 1px solid transparent; border-radius: 4px; padding: 4px 6px;
   font-size: 13px; background: transparent; color: var(--color-text); font-family: inherit;
+  text-align: inherit;
 }
 .cell-in:hover { border-color: var(--color-border); }
 .cell-in:focus { border-color: var(--color-primary); background: var(--color-surface); outline: none; }
@@ -1009,8 +1052,9 @@ td.cell-warn .cell-in { background: var(--color-warning-light-9, #fff2cc); borde
 .total-row td {
   background: var(--color-success-light-9, #e2efda); font-weight: 600;
   color: var(--color-primary); padding: 8px 6px !important;
+  border-bottom: none;
 }
-.total-row .num { text-align: right; font-variant-numeric: tabular-nums; }
+.total-row .c-num { text-align: right; font-variant-numeric: tabular-nums; }
 
 /* 问题面板 / 发货去向 */
 .panels { display: grid; grid-template-columns: 1.4fr 1fr; gap: 12px; align-items: start; }

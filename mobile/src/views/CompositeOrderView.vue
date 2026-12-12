@@ -65,7 +65,7 @@
           />
           <div v-if="unitInfo" class="popup-hint">
             投入（摇绒后重量）：{{ unitInfo.brushWeight }} kg
-            <template v-if="!unitInfo.hasBrushing"> · ⚠ 该单元暂无摇绒记录</template>
+            <template v-if="!unitInfo.hasBrushing"> · 该单元暂无摇绒记录</template>
           </div>
 
           <!-- 底部投入（从扎染库存出账） -->

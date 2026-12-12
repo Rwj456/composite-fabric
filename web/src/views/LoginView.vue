@@ -82,8 +82,8 @@ async function submit() {
   if (!valid) return;
   loading.value = true;
   try {
-    const user = await auth.login(form.username, form.password);
-    ElMessage.success(`欢迎回来，${user.displayName || user.username}`);
+    await auth.login(form.username, form.password);
+    ElMessage.success('登录成功');
     router.replace(route.query.redirect || { name: 'dashboard' });
   } finally {
     loading.value = false;
@@ -94,9 +94,7 @@ async function submit() {
 <style scoped>
 .login {
   min-height: 100vh; display: grid; place-items: center;
-  background:
-    radial-gradient(1000px 500px at 15% 0%, var(--color-primary-bg), transparent 60%),
-    var(--color-bg);
+  background: var(--color-bg);
   padding: var(--space-6);
 }
 .login__card {
@@ -104,7 +102,7 @@ async function submit() {
   background: var(--color-surface);
   border: 1px solid var(--color-border);
   border-radius: var(--radius-lg);
-  box-shadow: var(--shadow-xl);
+  box-shadow: var(--shadow-lg);
   padding: var(--space-10) var(--space-8) var(--space-8);
 }
 .login__brand { text-align: center; margin-bottom: var(--space-8); }

@@ -81,8 +81,8 @@ async function submit() {
   }
   loading.value = true;
   try {
-    const user = await auth.login(form.username, form.password);
-    showToast({ type: 'success', message: `欢迎回来，${user.displayName || user.username}` });
+    await auth.login(form.username, form.password);
+    showToast({ type: 'success', message: '登录成功' });
     router.replace(route.query.redirect || { name: 'dashboard' });
   } catch (e) {
     showToast({ type: 'fail', message: e.message || '登录失败' });
@@ -98,7 +98,7 @@ async function submit() {
   display: flex;
   align-items: center;
   justify-content: center;
-  background: linear-gradient(180deg, #e6f4ff 0%, #f5f5f5 100%);
+  background: var(--m-bg);
   padding: var(--sp-4);
 }
 .login__card {
@@ -118,7 +118,7 @@ async function submit() {
   height: 56px;
   margin: 0 auto var(--sp-3);
   border-radius: var(--radius-lg);
-  background: #1677ff;
+  background: var(--van-primary-color);
   color: #fff;
   display: flex;
   align-items: center;

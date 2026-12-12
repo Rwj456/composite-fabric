@@ -1,7 +1,7 @@
 /* =============================================================================
  * 复合面料生产管理系统 · 设计令牌 v2.0
- * 风格：现代专业 · 清爽精致 · 蓝色系
- * 特点：柔和渐变 · 玻璃质感 · 微妙阴影 · 流畅动效
+ * 风格：安静中性面 + 单一染蓝强调色
+ * 特点：无渐变无玻璃 · 发丝边框 · 克制动效
  * ============================================================================= */
 
 :root {
@@ -64,8 +64,8 @@
   --color-text-muted: var(--slate-400);
   --color-text-inverse: var(--slate-0);
   
-  --color-primary: var(--blue-500);
-  --color-primary-hover: var(--blue-600);
+  --color-primary: var(--blue-600);
+  --color-primary-hover: var(--blue-700);
   --color-primary-light: var(--blue-50);
   --color-primary-bg: var(--blue-100);
   
@@ -87,8 +87,9 @@
   --loss-bad-bg: var(--red-100);
 
   /* ---------- 字体 ---------- */
-  --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif;
-  --font-mono: 'JetBrains Mono', 'SF Mono', 'Fira Code', ui-monospace, monospace;
+  /* 内网离线部署，不加载 webfont：中文用为中文绘制的字族，数字走等宽回退链 */
+  --font-sans: 'Segoe UI', -apple-system, 'PingFang SC', 'Microsoft YaHei', 'Helvetica Neue', Arial, sans-serif;
+  --font-mono: ui-monospace, 'Cascadia Mono', Consolas, 'JetBrains Mono', monospace;
   
   --font-size-xs: 12px;
   --font-size-sm: 13px;
@@ -133,12 +134,6 @@
   --shadow-lg: 0 8px 16px rgba(15, 23, 42, 0.10), 0 4px 8px rgba(15, 23, 42, 0.06);
   --shadow-xl: 0 16px 32px rgba(15, 23, 42, 0.12), 0 8px 16px rgba(15, 23, 42, 0.08);
   
-  /* 彩色阴影（用于强调） */
-  --shadow-primary: 0 4px 12px rgba(59, 130, 246, 0.15);
-  --shadow-success: 0 4px 12px rgba(34, 197, 94, 0.15);
-  --shadow-warning: 0 4px 12px rgba(245, 158, 11, 0.15);
-  --shadow-danger: 0 4px 12px rgba(239, 68, 68, 0.15);
-
   /* ---------- 动效 ---------- */
   --duration-fast: 150ms;
   --duration-base: 200ms;
@@ -169,8 +164,8 @@
   --input-height: 36px;
   --input-radius: var(--radius-sm);
   --input-border: 1px solid var(--slate-300);
-  --input-border-focus: 1px solid var(--blue-500);
-  --input-shadow-focus: 0 0 0 3px rgba(59, 130, 246, 0.1);
+  --input-border-focus: 1px solid var(--blue-600);
+  --input-shadow-focus: 0 0 0 3px rgba(37, 99, 235, 0.14);
   
   /* 侧边栏 */
   --sidebar-width: 240px;
@@ -179,8 +174,7 @@
   
   /* 顶栏 */
   --header-height: 64px;
-  --header-bg: rgba(255, 255, 255, 0.8);
-  --header-blur: 12px;
+  --header-bg: var(--slate-0);
 }
 
 /* ---------- Element Plus 变量覆盖 ---------- */

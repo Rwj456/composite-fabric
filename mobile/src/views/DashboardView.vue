@@ -14,7 +14,6 @@
       <div class="stat-card" @click="$router.push({ name: 'customer-colors' })">
         <div class="stat-card__header">
           <span class="stat-card__label">在制生产单元</span>
-          <van-icon name="apps-o" class="stat-card__icon" />
         </div>
         <div class="stat-card__value">{{ units.total }}</div>
         <div class="stat-card__sub">
@@ -27,7 +26,6 @@
       <div class="stat-card" @click="$router.push({ name: 'loss-report' })">
         <div class="stat-card__header">
           <span class="stat-card__label">本月损耗率</span>
-          <van-icon name="chart-trending-o" class="stat-card__icon" />
         </div>
         <div class="stat-card__value" :class="lossClass">
           {{ loss.monthLossRate !== null ? fmtPercent(loss.monthLossRate) : '—' }}
@@ -40,7 +38,6 @@
       <div class="stat-card" @click="$router.push({ name: 'grey-batches' })">
         <div class="stat-card__header">
           <span class="stat-card__label">白胚库存</span>
-          <van-icon name="shop-o" class="stat-card__icon" />
         </div>
         <div class="stat-card__value">{{ fmtWeight(inventory.remainWeight) }} <small>kg</small></div>
         <div class="stat-card__sub">
@@ -52,7 +49,6 @@
       <div class="stat-card">
         <div class="stat-card__header">
           <span class="stat-card__label">待完成工单</span>
-          <van-icon name="orders-o" class="stat-card__icon" />
         </div>
         <div class="stat-card__value">{{ pendingOrders.total }}</div>
         <div class="stat-card__sub">
@@ -65,23 +61,26 @@
     <!-- 损耗分布 -->
     <div class="m-card">
       <div class="m-card__title">损耗分档分布</div>
-      <div class="dist-grid">
-        <div class="dist-item is-good">
-          <div class="dist-item__num">{{ loss.distribution.good }}</div>
-          <div class="dist-item__label">≤5% 正常</div>
+      <div class="tier-chart">
+        <div class="tier-row">
+          <span class="tier-label">正常<span class="tier-range">≤5%</span></span>
+          <span class="tier-track"><i class="tier-bar good" :style="{ width: tierPct(loss.distribution.good) }" /></span>
+          <span class="tier-count"><b>{{ loss.distribution.good }}</b><small>{{ tierShare(loss.distribution.good) }}</small></span>
         </div>
-        <div class="dist-item is-warn">
-          <div class="dist-item__num">{{ loss.distribution.warn }}</div>
-          <div class="dist-item__label">5~10% 偏高</div>
+        <div class="tier-row">
+          <span class="tier-label">偏高<span class="tier-range">5~10%</span></span>
+          <span class="tier-track"><i class="tier-bar warn" :style="{ width: tierPct(loss.distribution.warn) }" /></span>
+          <span class="tier-count"><b>{{ loss.distribution.warn }}</b><small>{{ tierShare(loss.distribution.warn) }}</small></span>
         </div>
-        <div class="dist-item is-bad">
-          <div class="dist-item__num">{{ loss.distribution.bad }}</div>
-          <div class="dist-item__label">&gt;10% 异常</div>
+        <div class="tier-row">
+          <span class="tier-label">异常<span class="tier-range">&gt;10%</span></span>
+          <span class="tier-track"><i class="tier-bar bad" :style="{ width: tierPct(loss.distribution.bad) }" /></span>
+          <span class="tier-count"><b>{{ loss.distribution.bad }}</b><small>{{ tierShare(loss.distribution.bad) }}</small></span>
         </div>
-        <div class="dist-item is-total">
-          <div class="dist-item__num">{{ allUnitsCount }}</div>
-          <div class="dist-item__label">单元总数</div>
-        </div>
+      </div>
+      <div class="tier-total">
+        <span>生产单元总数</span>
+        <b>{{ allUnitsCount }}</b>
       </div>
       <van-divider style="margin: 12px 0;" />
       <div class="cum-row">
@@ -153,6 +152,10 @@ const recent = reactive({ dyeingOrders: [], brushingOrders: [] });
 
 const allUnitsCount = computed(() => loss.distribution.good + loss.distribution.warn + loss.distribution.bad);
 
+/** 分档条长与占比：占生产单元总数的比例 */
+const tierPct = (n) => (allUnitsCount.value > 0 ? `${((n / allUnitsCount.value) * 100).toFixed(1)}%` : '0%');
+const tierShare = (n) => (allUnitsCount.value > 0 ? fmtPercent(n / allUnitsCount.value, 1) : '—');
+
 const lossClass = computed(() => {
   const lv = loss.monthLossLevel || 'none';
   return `m-loss-${lv === 'good' ? 'good' : lv === 'warn' ? 'warn' : lv === 'bad' ? 'bad' : 'none'}`;
@@ -217,10 +220,6 @@ onMounted(load);
   font-size: var(--fs-sm);
   color: var(--m-text-secondary);
 }
-.stat-card__icon {
-  font-size: 18px;
-  color: var(--m-text-tertiary);
-}
 .stat-card__value {
   font-family: var(--font-mono);
   font-variant-numeric: tabular-nums;
@@ -242,34 +241,75 @@ onMounted(load);
   color: var(--m-text-tertiary);
 }
 
-/* 损耗分布 */
-.dist-grid {
+/* 损耗分档横条图：全屏唯一彩色处，颜色只表达分档含义 */
+.tier-chart {
+  display: flex;
+  flex-direction: column;
+  gap: var(--sp-3);
+}
+.tier-row {
   display: grid;
-  grid-template-columns: repeat(4, 1fr);
+  grid-template-columns: 72px minmax(0, 1fr) 84px;
+  align-items: center;
   gap: var(--sp-2);
-  margin-bottom: var(--sp-3);
 }
-.dist-item {
-  text-align: center;
-  padding: var(--sp-3) var(--sp-2);
-  border-radius: var(--radius-md);
-}
-.dist-item.is-good { background: var(--loss-good-bg); }
-.dist-item.is-warn { background: var(--loss-warn-bg); }
-.dist-item.is-bad  { background: var(--loss-bad-bg); }
-.dist-item.is-total { background: #f5f5f5; }
-.dist-item__num {
-  font-family: var(--font-mono);
-  font-size: var(--fs-xl);
-  font-weight: 600;
-}
-.dist-item.is-good .dist-item__num { color: var(--loss-good); }
-.dist-item.is-warn .dist-item__num { color: var(--loss-warn); }
-.dist-item.is-bad .dist-item__num  { color: var(--loss-bad); }
-.dist-item__label {
-  font-size: var(--fs-xs);
+.tier-label {
+  display: flex;
+  flex-direction: column;
+  line-height: 1.3;
+  font-size: var(--fs-sm);
   color: var(--m-text-secondary);
-  margin-top: 2px;
+}
+.tier-range {
+  font-family: var(--font-mono);
+  font-size: var(--fs-xs);
+  color: var(--m-text-tertiary);
+}
+.tier-track {
+  height: 10px;
+  background: #f2f3f5;
+  border-radius: 999px;
+  overflow: hidden;
+}
+.tier-bar {
+  display: block;
+  height: 100%;
+  border-radius: 999px;
+  transition: width 0.3s ease;
+}
+.tier-bar.good { background: var(--loss-good); }
+.tier-bar.warn { background: var(--loss-warn); }
+.tier-bar.bad { background: var(--loss-bad); }
+.tier-count {
+  display: flex;
+  align-items: baseline;
+  justify-content: flex-end;
+  gap: 4px;
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+}
+.tier-count b {
+  font-size: var(--fs-base);
+  font-weight: 600;
+  color: var(--m-text);
+}
+.tier-count small {
+  font-size: var(--fs-xs);
+  color: var(--m-text-tertiary);
+}
+.tier-total {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-top: var(--sp-3);
+  font-size: var(--fs-sm);
+  color: var(--m-text-secondary);
+}
+.tier-total b {
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+  font-weight: 600;
+  color: var(--m-text);
 }
 
 .cum-row {
